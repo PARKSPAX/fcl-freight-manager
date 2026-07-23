@@ -11,7 +11,7 @@
   "email": "",
   "website": "",
   "logoPath": "assets/logo.png",
-  "sealPath": "assets/seal.png",
+  "sealPath": "assets/seal.jpg",
   "$note": {
     "logoPath": "레터헤드 로고 이미지 경로(선택). 없으면 회사명 텍스트가 표시됩니다.",
     "sealPath": "직인/법인인감 이미지 경로(선택). 발급 문서 날인란에 사용됩니다."

@@ -115,7 +115,8 @@ table.form-table .row-head {
 .sign-area .date { letter-spacing: 2px; }
 .sign-area .signer { font-size: 12pt; font-weight: 700; }
 .seal-box { display: inline-block; position: relative; }
-.seal-box img.seal { position: absolute; right: -46px; top: -8px; height: 44px; opacity: 0.9; }
+/* 명판(가로형 흰배경 스탬프)을 서명 옆에 인라인으로 배치 */
+.seal-box img.seal { height: 58px; width: auto; vertical-align: middle; margin-left: 12px; }
 .addressee { margin-top: 18px; font-size: 12pt; font-weight: 700; letter-spacing: 2px; }
 
 /* ---------- 공통 푸터 ---------- */
