@@ -1,0 +1,29 @@
+{
+  "template": "loi-telex-release",
+  "meta": { "documentNo": "", "issueDate": "2026-05-07" },
+  "loi": {
+    "carrier": "Interasia Lines Singapore Pte. Ltd., its affiliates and/or servants/officers/agents and/or the vessel owner/provider/operator",
+    "date": "2026.05.07",
+    "vesselVoyage": "WAN HAI 325 S058",
+    "blNo": "A27GX02748",
+    "portOfLoading": "BUSAN, KOREA",
+    "portOfDischarge": "COCHIN, INDIA",
+    "shipper": "PAX SOLUTION CO., LTD.",
+    "consignee": "FREIGHT CONSOLIDATORS MADRAS PVT LTD",
+    "notifyParty": "SAME AS CONSIGNEE",
+    "containerGoods": "IAAU1033488 / LIGHTING FIXTURES",
+    "releaseTo": {
+      "consignee": "FREIGHT CONSOLIDATORS MADRAS PVT LTD",
+      "address": "ALFA HORIZON TOWER 2, 2ND FLOOR, OPP COCHIN PORT TRUST, VALLARPADAM, COCHIN-682504 KERALA, INDIA",
+      "contact": "DEVI K S / Documentation Executive",
+      "tel": "Mob: +91 7358188832"
+    },
+    "governingLaw": "Singapore",
+    "signer": {
+      "companyName": "PAX SOLUTION CO., LTD.",
+      "name": "KATE SHIN",
+      "title": "MANAGER",
+      "tel": "+82-51-717-3855"
+    }
+  }
+}

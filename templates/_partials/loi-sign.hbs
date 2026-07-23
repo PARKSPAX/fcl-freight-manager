@@ -1,0 +1,15 @@
+{{!-- LOI 공통 서명란: 발급주체(config/company.json)를 기본값으로 자동 주입 --}}
+<div class="loi-sign">
+  <div class="lead">Signed for and on behalf of Shipper</div>
+  <table class="sign-table">
+    <tr><td class="k">Company Name</td><td>: {{#if loi.signer.companyName}}{{loi.signer.companyName}}{{else}}{{company.nameEn}}{{/if}}</td></tr>
+    <tr><td class="k">Company Address</td><td>: {{#if loi.signer.companyAddress}}{{loi.signer.companyAddress}}{{else}}{{company.addressEn}}{{/if}}</td></tr>
+    <tr>
+      <td class="k">Authorized Signature</td>
+      <td>: <span class="sign-line seal-box">{{#if company.sealDataUri}}<img class="seal" src="{{company.sealDataUri}}" alt="chop">{{/if}}</span>
+        &nbsp;&nbsp;Company Chop:</td>
+    </tr>
+    <tr><td class="k">Name &amp; Title</td><td>: {{loi.signer.name}}{{#if loi.signer.title}}, {{loi.signer.title}}{{/if}}</td></tr>
+    <tr><td class="k">Telephone No.</td><td>: {{#if loi.signer.tel}}{{loi.signer.tel}}{{else}}{{company.tel}}{{/if}}</td></tr>
+  </table>
+</div>

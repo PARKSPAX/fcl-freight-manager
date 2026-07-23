@@ -1,0 +1,42 @@
+{{!-- 서식: LOI - 원본 B/L 회수 → Telex Release (Emirates 표준양식 기반) --}}
+<div class="page">
+  {{> letterhead}}
+  <div class="doc-title loi">STANDARD FORM LETTER OF INDEMNITY<br>FOR ORIGINAL B/L SURRENDER TO TELEX RELEASE</div>
+
+  <div class="doc-body">
+    <div class="loi-to">
+      <span class="to-head">To:</span>
+      <span class="carrier">{{#if loi.carrier}}The carrier "{{loi.carrier}}"{{else}}The carrier{{/if}}</span>
+    </div>
+    {{#if loi.date}}<div class="meta-line"><span class="label">Date :</span> {{loi.date}}</div>{{/if}}
+
+    <p class="loi-intro">Dear Sirs,</p>
+    <table class="loi-info">
+      <tr><th>Ship</th><td>{{loi.ship}}</td><th>Voyage</th><td>{{loi.voyage}}</td></tr>
+      <tr><th>Cargo</th><td colspan="3">{{loi.cargo}}</td></tr>
+      <tr><th>Bill of Lading</th><td colspan="3">{{loi.blNo}}</td></tr>
+    </table>
+
+    <div class="loi-clauses">
+      <p>The above cargo was shipped on the above ship by <b>{{loi.shipper}}</b> and consigned to
+      <b>{{loi.consignee}}</b> for delivery at the port of <b>{{loi.deliveryPort}}</b>.</p>
+      <p>We hereby present the endorsed Original Bill of Lading to your office in
+      <b>{{loi.presentedAt}}</b> and request you to arrange Telex Release at destination to our consignee
+      <b>{{loi.releaseToConsignee}}</b>.</p>
+      <p>We shall hold you harmless and fully indemnify you against all consequences and liabilities of
+      whatsoever nature arising from your compliance with this request.</p>
+    </div>
+
+    <div class="sign-area" style="text-align:left; margin-top:24px; line-height:1.9;">
+      <div>Yours faithfully,</div>
+      <div>For and on behalf of <b>{{#if loi.signer.companyName}}{{loi.signer.companyName}}{{else}}{{company.nameEn}}{{/if}}</b></div>
+      <div style="margin-top:24px;" class="seal-box">………………………………… &nbsp; Stamped &amp; Signed
+        {{#if company.sealDataUri}}<img class="seal" src="{{company.sealDataUri}}" alt="chop">{{/if}}
+      </div>
+      <div style="margin-top:8px;">Name : {{loi.signer.name}}</div>
+      <div>Title : {{loi.signer.title}}</div>
+    </div>
+  </div>
+
+  {{> footer}}
+</div>

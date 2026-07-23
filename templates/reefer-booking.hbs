@@ -1,0 +1,27 @@
+{{!-- 서식: Reefer Booking Table (냉동컨테이너 부킹/PTI 설정) --}}
+<div class="page">
+  {{> letterhead}}
+  <div class="doc-title" style="font-size:18pt; letter-spacing:2px;">REEFER BOOKING TABLE</div>
+  <div class="doc-subtitle">냉동 컨테이너 부킹 · 온도 설정 (PTI)</div>
+
+  <div class="doc-body">
+    <table class="form-table">
+      <tr><th style="width:34%">ITEM</th><th style="width:40%">DETAILS</th><th>REMARKS</th></tr>
+      <tr><td class="row-head">BOOKING NO.</td><td class="field">{{reefer.bookingNo}}</td><td class="field">{{reefer.remarksBookingNo}}</td></tr>
+      <tr><td class="row-head">VSL / VOY.</td><td class="field">{{reefer.vslVoy}}</td><td></td></tr>
+      <tr><td class="row-head">SHIPPER</td><td class="field">{{reefer.shipper}}</td><td></td></tr>
+      <tr><td class="row-head">FORWARDER</td><td class="field">{{#if reefer.forwarder}}{{reefer.forwarder}}{{else}}{{company.nameEn}}{{/if}}</td><td></td></tr>
+      <tr><td class="row-head">반출 CY</td><td class="field">{{reefer.pickupCY}}</td><td></td></tr>
+      <tr><td class="row-head">POL / POT / POD</td><td class="field">{{reefer.polPotPod}}</td><td></td></tr>
+      <tr><td class="row-head">PICK UP DATE</td><td class="field">{{reefer.pickupDate}}</td><td></td></tr>
+      <tr><td class="row-head">PICK UP 시간</td><td class="field">{{reefer.pickupTime}}</td><td></td></tr>
+      <tr><td class="row-head">운송사</td><td class="field">{{reefer.trucker}}</td><td></td></tr>
+      <tr><td class="row-head">SIZE / TYPE</td><td class="field">{{reefer.sizeType}}</td><td></td></tr>
+      <tr><td class="row-head">온도 / 단위</td><td class="field">{{reefer.temperature}}</td><td></td></tr>
+      <tr><td class="row-head">개방율 / 단위 (VENT)</td><td class="field">{{reefer.ventilation}}</td><td></td></tr>
+      <tr><td class="row-head">REMARK</td><td class="field" colspan="2">{{reefer.remark}}</td></tr>
+    </table>
+  </div>
+
+  {{> footer}}
+</div>

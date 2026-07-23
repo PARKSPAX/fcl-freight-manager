@@ -1,0 +1,9 @@
+{{!-- LOI 공통 선적정보표: 모든 LOI 서식이 동일 레이아웃으로 재사용 --}}
+<table class="loi-info">
+  <tr><th>Vessel / Voyage</th><td>{{loi.vesselVoyage}}</td><th>Bill of Lading No.</th><td>{{loi.blNo}}</td></tr>
+  <tr><th>Port of Loading</th><td>{{loi.portOfLoading}}</td><th>Port of Discharge</th><td>{{loi.portOfDischarge}}</td></tr>
+  <tr><th>Shipper</th><td colspan="3">{{loi.shipper}}</td></tr>
+  <tr><th>Consignee</th><td colspan="3">{{loi.consignee}}</td></tr>
+  <tr><th>Notify Party (N/P)</th><td colspan="3">{{loi.notifyParty}}</td></tr>
+  <tr><th>Container No. / Goods</th><td colspan="3">{{loi.containerGoods}}</td></tr>
+</table>

@@ -1,0 +1,22 @@
+{
+  "template": "loi-obl-surrender",
+  "meta": { "documentNo": "", "issueDate": "2024-02-01" },
+  "loi": {
+    "carrier": "Emirates Shipping Line DMCEST",
+    "date": "",
+    "ship": "ESL DANA / 02402W",
+    "voyage": "BUSAN / JEBEL ALI",
+    "cargo": "RICE CAKE TOPOKKI ETC",
+    "blNo": "EPIRKRFGCL240074",
+    "shipper": "HAYANHAESSAL COMPANY",
+    "consignee": "WHITEPAPER GROUP LLC.",
+    "deliveryPort": "JEBEL ALI, UNITED ARAB EMIRATES",
+    "presentedAt": "SEOUL, KOREA",
+    "releaseToConsignee": "WHITEPAPER GROUP LLC.",
+    "signer": {
+      "companyName": "PAX SOLUTION CO., LTD.",
+      "name": "JEONEUNKYOUNG",
+      "title": ""
+    }
+  }
+}

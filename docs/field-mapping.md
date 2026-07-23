@@ -77,3 +77,46 @@
 | `usage.functionUsage` | 기능 및 용도 |
 | `usage.photoDataUri` | 품목 사진 data URI (선택) |
 | `usage.signer` / `usage.date` | 확인자 / 작성일 |
+
+---
+
+## 6~9. `loi-*` — 보상장 4종 (공통 스키마 `loi`)
+
+`loi-telex-release`, `loi-email-release`, `loi-obl-surrender`, `loi-bl-amendment`는 하나의 `loi` 객체를 공유합니다.
+서명란의 회사명/주소/전화는 미지정 시 `config/company.json`에서 자동 주입됩니다.
+
+**공통(모든 LOI)**
+| 필드 | 설명 |
+|------|------|
+| `loi.carrier` | 수신 선사명 (To:) |
+| `loi.date` | 작성일 |
+| `loi.shipper` | 송하인 |
+| `loi.signer` | 서명자: `companyName`, `companyAddress`, `name`, `title`, `tel` |
+
+**telex / email release / amendment 공용**
+| 필드 | 설명 |
+|------|------|
+| `loi.vesselVoyage`, `loi.blNo` | 선명·항차 / B/L 번호 |
+| `loi.portOfLoading`, `loi.portOfDischarge` | 선적항 / 양하항 |
+| `loi.consignee`, `loi.notifyParty` | 수하인 / 통지처 |
+| `loi.containerGoods` | 컨테이너 번호 / 품명 |
+
+**telex-release 전용**: `loi.releaseTo{consignee,address,contact,tel}`, `loi.clauses[]`(약관 대체), `loi.governingLaw`
+**obl-surrender 전용**: `loi.ship`, `loi.voyage`, `loi.cargo`, `loi.deliveryPort`, `loi.presentedAt`, `loi.releaseToConsignee`
+**bl-amendment 전용**: `loi.currentOnBL`(정정 전), `loi.amendmentRequested`(정정 요청)
+
+## 10. `reefer-booking` — Reefer Booking Table (PTI)
+
+| 필드 | 설명 |
+|------|------|
+| `reefer.bookingNo` / `reefer.remarksBookingNo` | 부킹 번호 / 비고 |
+| `reefer.vslVoy` | 선명/항차 |
+| `reefer.shipper` / `reefer.forwarder` | 화주 / 포워더(미지정 시 회사명) |
+| `reefer.pickupCY` | 반출 CY |
+| `reefer.polPotPod` | POL / POT / POD |
+| `reefer.pickupDate` / `reefer.pickupTime` | 픽업 일자 / 시간대 |
+| `reefer.trucker` | 운송사 |
+| `reefer.sizeType` | 규격/타입 (예: 40RH / 12) |
+| `reefer.temperature` | 설정 온도/단위 (예: -25'C) |
+| `reefer.ventilation` | 개방율(VENT)/단위 |
+| `reefer.remark` | 비고 |

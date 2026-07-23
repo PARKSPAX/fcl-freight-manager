@@ -30,8 +30,15 @@ function loadCompany() {
 let partialsRegistered = false;
 function registerPartials() {
   if (partialsRegistered) return;
-  Handlebars.registerPartial("letterhead", fs.readFileSync(path.join(ROOT, "templates/_partials/letterhead.hbs"), "utf8"));
-  Handlebars.registerPartial("footer", fs.readFileSync(path.join(ROOT, "templates/_partials/footer.hbs"), "utf8"));
+  const partialDir = path.join(ROOT, "templates/_partials");
+  for (const [name, file] of [
+    ["letterhead", "letterhead.hbs"],
+    ["footer", "footer.hbs"],
+    ["loiInfo", "loi-info.hbs"],
+    ["loiSign", "loi-sign.hbs"],
+  ]) {
+    Handlebars.registerPartial(name, fs.readFileSync(path.join(partialDir, file), "utf8"));
+  }
   partialsRegistered = true;
 }
 

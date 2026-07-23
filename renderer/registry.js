@@ -36,6 +36,41 @@ export const REGISTRY = {
     schema: "schemas/usage-description.schema.json",
     sample: "samples/usage-description.json",
   },
+  "loi-telex-release": {
+    labelKr: "LOI - 텔렉스 릴리즈",
+    labelEn: "LOI for Telex Release",
+    template: "templates/loi-telex-release.hbs",
+    schema: "schemas/loi.schema.json",
+    sample: "samples/loi-telex-release.json",
+  },
+  "loi-email-release": {
+    labelKr: "LOI - 이메일 릴리즈",
+    labelEn: "LOI for E-mail Release",
+    template: "templates/loi-email-release.hbs",
+    schema: "schemas/loi.schema.json",
+    sample: "samples/loi-email-release.json",
+  },
+  "loi-obl-surrender": {
+    labelKr: "LOI - 원본 B/L 회수→텔렉스",
+    labelEn: "LOI for OBL Surrender to Telex",
+    template: "templates/loi-obl-surrender.hbs",
+    schema: "schemas/loi.schema.json",
+    sample: "samples/loi-obl-surrender.json",
+  },
+  "loi-bl-amendment": {
+    labelKr: "LOI - B/L 정정",
+    labelEn: "LOI for B/L Amendment",
+    template: "templates/loi-bl-amendment.hbs",
+    schema: "schemas/loi.schema.json",
+    sample: "samples/loi-bl-amendment.json",
+  },
+  "reefer-booking": {
+    labelKr: "Reefer 부킹표(PTI)",
+    labelEn: "Reefer Booking Table",
+    template: "templates/reefer-booking.hbs",
+    schema: "schemas/reefer-booking.schema.json",
+    sample: "samples/reefer-booking.json",
+  },
 };
 
 export const TEMPLATE_KEYS = Object.keys(REGISTRY);

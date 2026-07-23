@@ -1,0 +1,51 @@
+{{!-- 서식: LOI - Telex Release 요청 (선사 표준 보상장). 선사별 약관은 loi.clauses로 대체 가능 --}}
+<div class="page">
+  {{> letterhead}}
+  <div class="doc-title loi">LETTER OF INDEMNITY<br>FOR REQUESTING TELEX RELEASE</div>
+
+  <div class="doc-body">
+    <div class="loi-to">
+      <span class="to-head">To:</span>
+      <span class="carrier">{{#if loi.carrier}}{{loi.carrier}}{{else}}the Carrier, its affiliates and/or servants/officers/agents and/or the vessel owner/provider/operator{{/if}}</span>
+    </div>
+    {{#if loi.date}}<div class="meta-line"><span class="label">Date :</span> {{loi.date}}</div>{{/if}}
+
+    <p class="loi-intro">This Letter of Indemnity will apply to the following shipment:</p>
+    {{> loiInfo}}
+
+    <div class="loi-clauses">
+      <p>We, the undersigned Shipper hereby request the release of the abovementioned cargo at the
+      destination port to the party named below without presentation of the original Bill(s) of Lading,
+      but by means of Telex Release.</p>
+
+      {{#if loi.releaseTo}}
+      <table class="loi-info">
+        <tr><th>Consignee</th><td colspan="3">{{loi.releaseTo.consignee}}</td></tr>
+        <tr><th>Address</th><td colspan="3">{{loi.releaseTo.address}}</td></tr>
+        <tr><th>Contact &amp; Title</th><td>{{loi.releaseTo.contact}}</td><th>Telephone</th><td>{{loi.releaseTo.tel}}</td></tr>
+      </table>
+      {{/if}}
+
+      <p>In consideration of your complying with our above request, we hereby irrevocably and
+      unconditionally undertake and agree as follows:</p>
+      <ol>
+        {{#if loi.clauses}}
+          {{#each loi.clauses}}<li>{{this}}</li>{{/each}}
+        {{else}}
+          <li>We shall and have duly endorsed the full set (3/3) of the subject original Bill of Lading and surrendered all of them to you.</li>
+          <li>We shall fully indemnify, defend and hold harmless you, your servants, agents, and the vessel owner/provider/operator from and against any and all liabilities, losses, damages, costs, expenses, penalties, claims, suits or proceedings of whatsoever nature (including, without limitation, legal expenses on a full indemnity basis) which may be made against or incurred by you arising from or in connection with your compliance with our request, whether or not such claims arise due to any negligence on your part.</li>
+          <li>We further undertake to reimburse upon your first demand all costs and expenses incurred by you, your agents, or subcontractors relating to storage, demurrage, detention charges, port charges, and any handling or disposal costs, in the event the cargo is not timely collected or remains unclaimed at the destination port.</li>
+          <li>We expressly authorize you, at your sole discretion and without further notice to us, to store, return, sell, or otherwise dispose of the cargo, should the named consignee fail or refuse to take delivery, and we will remain liable for and indemnify you against all costs and consequences arising therefrom.</li>
+          <li>We warrant that the named consignee is fully aware and has agreed to take delivery under this telex release, and that we have not pledged, assigned, nor otherwise encumbered the cargo and/or Bill(s) of Lading.</li>
+          <li>This indemnity shall remain valid and binding upon us and our successors or assigns, without limitation in time, and shall apply irrespective of whether the cargo is ultimately delivered, returned, abandoned, or disposed of.</li>
+          <li>Upon your demand, we shall promptly provide further security, including but not limited to a bank guarantee, as you may reasonably require.</li>
+        {{/if}}
+      </ol>
+      <p>{{#if loi.governingLaw}}This Letter of Indemnity shall be governed by and construed in accordance with the laws of {{loi.governingLaw}}. We irrevocably submit to the exclusive jurisdiction of the courts of {{loi.governingLaw}}.{{/if}}</p>
+    </div>
+
+    {{> loiSign}}
+  </div>
+
+  {{> footer}}
+</div>

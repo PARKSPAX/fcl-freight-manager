@@ -1,0 +1,21 @@
+{
+  "template": "loi-bl-amendment",
+  "meta": { "documentNo": "", "issueDate": "2024-02-01" },
+  "loi": {
+    "carrier": "Emirates Shipping Line DMCEST",
+    "date": "",
+    "vesselVoyage": "",
+    "portOfLoading": "BUSAN, KOREA",
+    "portOfDischarge": "JEBEL ALI, UNITED ARAB EMIRATES",
+    "containerGoods": "",
+    "blNo": "",
+    "shipper": "PAX SOLUTION CO., LTD.",
+    "currentOnBL": "",
+    "amendmentRequested": "",
+    "signer": {
+      "companyName": "PAX SOLUTION CO., LTD.",
+      "name": "",
+      "title": ""
+    }
+  }
+}

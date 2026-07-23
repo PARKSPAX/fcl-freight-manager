@@ -1,0 +1,22 @@
+{
+  "template": "loi-email-release",
+  "meta": { "documentNo": "", "issueDate": "2023-01-01" },
+  "loi": {
+    "carrier": "Evergreen Line (Evergreen Marine Corp. (Taiwan) Ltd. and its joint-service members) and/or your servants/offices/agents and/or the vessel owner/provider/operator",
+    "date": "",
+    "vesselVoyage": "",
+    "blNo": "",
+    "portOfLoading": "",
+    "portOfDischarge": "",
+    "shipper": "PAX SOLUTION CO., LTD.",
+    "consignee": "",
+    "notifyParty": "",
+    "containerGoods": "",
+    "signer": {
+      "companyName": "PAX SOLUTION CO., LTD.",
+      "name": "",
+      "title": "",
+      "tel": "+82-51-717-3855"
+    }
+  }
+}

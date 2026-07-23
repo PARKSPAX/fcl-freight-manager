@@ -1,0 +1,41 @@
+{{!-- 서식: LOI - E-mail Release 요청 (Evergreen 표준양식 기반) --}}
+<div class="page">
+  {{> letterhead}}
+  <div class="doc-title loi">LETTER OF INDEMNITY<br>FOR REQUESTING E-MAIL RELEASE</div>
+
+  <div class="doc-body">
+    <div class="loi-to">
+      <span class="to-head">To:</span>
+      <span class="carrier">{{#if loi.carrier}}{{loi.carrier}}{{else}}the Carrier and/or your servants/offices/agents and/or the vessel owner/provider/operator{{/if}}</span>
+    </div>
+    {{#if loi.date}}<div class="meta-line"><span class="label">Date :</span> {{loi.date}}</div>{{/if}}
+
+    <p class="loi-intro">This Letter of Indemnity will apply to the following shipment:</p>
+    {{> loiInfo}}
+
+    <div class="loi-clauses">
+      <p>Dear Sirs/Madams,</p>
+      <p>We, <b>{{loi.shipper}}</b>, being Shipper of the captioned shipment, hereby surrender the full set
+      of the above-mentioned original bill of lading and request you to release the shipment to Consignee
+      or to such party as you believe to be or to represent, or to be acting on behalf of Consignee at
+      destination. We fully understand and accept that such request is solely for our benefit and
+      convenience and also understand and accept all the risks which may arise from such release,
+      including but not limited to all the commercial disputes or wrongful delivery of cargo to the named
+      party which you normally can be protected by releasing the cargo upon production of the original
+      bill of lading.</p>
+      <p>In consideration of your complying with our above request, we hereby agree as follows:</p>
+      <ol>
+        <li>To irrevocably and unconditionally indemnify you and to hold all of you harmless in respect of any liability, loss, damage, expenses or costs (including but not limited to all legal costs) of whatsoever nature which you may sustain by reason of delivering the goods in accordance with our request.</li>
+        <li>To refrain from commencing legal proceedings or arbitration or whatsoever against you for delivering the cargo to any third parties once shipment arrival notice has been duly issued to the Notify Party pursuant to any local practice and regulation applicable at the discharge port.</li>
+        <li>In the event of any proceedings being commenced against you in connection with the delivery of the cargo as aforesaid, to provide you or them on demand with sufficient funds to defend the same.</li>
+        <li>If we have issued our own house bill of lading in the capacity of a Non-Vessel Operating Common Carrier (NVOCC) or freight forwarder, we warrant that all original house bills of lading for the above cargo shall be surrendered to us before releasing cargo.</li>
+        <li>Not to contest the enforceability and/or validity of any terms and conditions contained or incorporated in the bill of lading issued, or deemed to be issued, by you to us, including, but not limited to, the law and jurisdiction clause.</li>
+        <li>To irrevocably and unconditionally assign, transfer or pass all interests or title whatsoever in the cargo and/or the bill of lading to you upon your demand.</li>
+      </ol>
+    </div>
+
+    {{> loiSign}}
+  </div>
+
+  {{> footer}}
+</div>

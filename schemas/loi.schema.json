@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "loi",
+  "title": "Letter of Indemnity (보상장) 공통 스키마",
+  "description": "LOI 4종(telex/email release, OBL surrender, B/L amendment) 공통. 서식별로 사용하는 필드 집합이 다릅니다. 서명란 회사정보는 미지정 시 config/company.json에서 자동 주입.",
+  "type": "object",
+  "required": ["loi"],
+  "properties": {
+    "loi": {
+      "type": "object",
+      "properties": {
+        "carrier": { "type": "string", "description": "수신 선사명 (To:)" },
+        "date": { "type": "string", "description": "작성일" },
+
+        "vesselVoyage": { "type": "string", "description": "선명/항차 (telex/email/amendment)" },
+        "blNo": { "type": "string", "description": "B/L 번호" },
+        "portOfLoading": { "type": "string", "description": "선적항" },
+        "portOfDischarge": { "type": "string", "description": "양하항" },
+        "shipper": { "type": "string", "description": "송하인" },
+        "consignee": { "type": "string", "description": "수하인" },
+        "notifyParty": { "type": "string", "description": "통지처 (telex/email)" },
+        "containerGoods": { "type": "string", "description": "컨테이너 번호 / 품명" },
+
+        "releaseTo": {
+          "type": "object",
+          "description": "텔렉스 릴리즈 대상 (loi-telex-release)",
+          "properties": {
+            "consignee": { "type": "string" },
+            "address": { "type": "string" },
+            "contact": { "type": "string" },
+            "tel": { "type": "string" }
+          }
+        },
+        "clauses": { "type": "array", "items": { "type": "string" }, "description": "약관 항목 배열. 미지정 시 템플릿 표준 문구 사용" },
+        "governingLaw": { "type": "string", "description": "준거법·관할 (예: Singapore)" },
+
+        "ship": { "type": "string", "description": "선박명 (loi-obl-surrender)" },
+        "voyage": { "type": "string", "description": "항차 (loi-obl-surrender)" },
+        "cargo": { "type": "string", "description": "화물 (loi-obl-surrender)" },
+        "deliveryPort": { "type": "string", "description": "인도항 (loi-obl-surrender)" },
+        "presentedAt": { "type": "string", "description": "원본 B/L 제시 장소 (loi-obl-surrender)" },
+        "releaseToConsignee": { "type": "string", "description": "릴리즈 대상 수하인 (loi-obl-surrender)" },
+
+        "currentOnBL": { "type": "string", "description": "정정 전 B/L 내용 (loi-bl-amendment)" },
+        "amendmentRequested": { "type": "string", "description": "정정 요청 내용 (loi-bl-amendment)" },
+
+        "signer": {
+          "type": "object",
+          "description": "서명자. 회사명/주소/전화 미지정 시 config/company.json 사용",
+          "properties": {
+            "companyName": { "type": "string" },
+            "companyAddress": { "type": "string" },
+            "name": { "type": "string", "description": "서명자 성명" },
+            "title": { "type": "string", "description": "직책" },
+            "tel": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

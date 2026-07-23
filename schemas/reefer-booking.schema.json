@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "reefer-booking",
+  "title": "Reefer Booking Table (냉동 컨테이너 부킹/PTI)",
+  "type": "object",
+  "required": ["reefer"],
+  "properties": {
+    "reefer": {
+      "type": "object",
+      "required": ["bookingNo", "sizeType", "temperature"],
+      "properties": {
+        "bookingNo": { "type": "string", "description": "부킹 번호" },
+        "remarksBookingNo": { "type": "string", "description": "부킹 관련 비고" },
+        "vslVoy": { "type": "string", "description": "선명/항차" },
+        "shipper": { "type": "string", "description": "화주" },
+        "forwarder": { "type": "string", "description": "포워더. 미지정 시 회사명" },
+        "pickupCY": { "type": "string", "description": "반출 CY" },
+        "polPotPod": { "type": "string", "description": "POL / POT / POD" },
+        "pickupDate": { "type": "string", "description": "픽업 일자" },
+        "pickupTime": { "type": "string", "description": "픽업 시간대 (예: 오후)" },
+        "trucker": { "type": "string", "description": "운송사" },
+        "sizeType": { "type": "string", "description": "컨테이너 규격/타입 (예: 40RH / 12)" },
+        "temperature": { "type": "string", "description": "설정 온도 / 단위 (예: -25'C)" },
+        "ventilation": { "type": "string", "description": "개방율(VENT) / 단위" },
+        "remark": { "type": "string", "description": "비고" }
+      }
+    }
+  }
+}

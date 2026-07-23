@@ -1,0 +1,47 @@
+{{!-- 서식: LOI - B/L 정정(Amendment) 요청 (Emirates 표준양식 기반) --}}
+<div class="page">
+  {{> letterhead}}
+  <div class="doc-title loi">LETTER OF INDEMNITY<br>FOR B/L AMENDMENT</div>
+
+  <div class="doc-body">
+    {{#if loi.date}}<div class="meta-line"><span class="label">Date :</span> {{loi.date}}</div>{{/if}}
+    <div class="loi-to">
+      <span class="to-head">To :</span>
+      <span class="carrier">{{#if loi.carrier}}{{loi.carrier}}{{else}}The Carrier{{/if}}</span>
+    </div>
+
+    <p class="loi-intro">Dear Sirs,</p>
+    <table class="loi-info">
+      <tr><th>Ship / Voyage</th><td colspan="3">{{loi.vesselVoyage}}</td></tr>
+      <tr><th>B/L POL / POD</th><td>{{loi.portOfLoading}}</td><th>&nbsp;</th><td>{{loi.portOfDischarge}}</td></tr>
+      <tr><th>Container Numbers</th><td colspan="3">{{loi.containerGoods}}</td></tr>
+      <tr><th>Bills of Lading</th><td colspan="3">{{loi.blNo}}</td></tr>
+    </table>
+
+    <div class="loi-clauses">
+      <p>We, <b>{{loi.shipper}}</b>, the shipper of the captioned cargo, request you to revise the B/L as
+      stated below. Full set OBL will be presented to your office for amendment. In this respect, we shall
+      hold {{#if loi.carrier}}{{loi.carrier}}{{else}}the carrier{{/if}} harmless and we shall be fully
+      liable for all liabilities arising from the B/L amendment as per our request. We hereby undertake to
+      indemnify {{#if loi.carrier}}{{loi.carrier}}{{else}}the carrier{{/if}} and to pay all the port
+      penalties, storage, containers demurrage, uncollected freight and all other charges associated as a
+      result.</p>
+
+      <div class="amend-label">Current on B/L:</div>
+      <div class="amend-box">{{loi.currentOnBL}}</div>
+      <div class="amend-label">Amendment Requested on B/L:</div>
+      <div class="amend-box">{{loi.amendmentRequested}}</div>
+    </div>
+
+    <div class="sign-area" style="text-align:left; margin-top:24px; line-height:1.9;">
+      <div>Yours faithfully,</div>
+      <div>For and on behalf of <b>{{#if loi.signer.companyName}}{{loi.signer.companyName}}{{else}}{{company.nameEn}}{{/if}}</b></div>
+      <div style="margin-top:24px;" class="seal-box">………………………………… &nbsp; Authorized Signature with Company Stamp
+        {{#if company.sealDataUri}}<img class="seal" src="{{company.sealDataUri}}" alt="chop">{{/if}}
+      </div>
+      <div style="margin-top:8px;">Full name : {{loi.signer.name}} &nbsp;&nbsp; Position : {{loi.signer.title}}</div>
+    </div>
+  </div>
+
+  {{> footer}}
+</div>

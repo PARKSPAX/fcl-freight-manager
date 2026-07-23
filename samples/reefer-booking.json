@@ -1,0 +1,20 @@
+{
+  "template": "reefer-booking",
+  "meta": { "documentNo": "AFW0232877", "issueDate": "2024-09-19" },
+  "reefer": {
+    "bookingNo": "AFW0232877",
+    "remarksBookingNo": "",
+    "vslVoy": "QINGDAO TOWER / 0BYC9S1NC",
+    "shipper": "E&K",
+    "forwarder": "PAX SOLUTION",
+    "pickupCY": "부산",
+    "polPotPod": "BUSAN / SONGKHLA",
+    "pickupDate": "SEP.19",
+    "pickupTime": "오후",
+    "trucker": "자가운송",
+    "sizeType": "40RH / 12",
+    "temperature": "-25'C",
+    "ventilation": "0",
+    "remark": "마이너스 25도, VENT 100% FULL CLOSED"
+  }
+}

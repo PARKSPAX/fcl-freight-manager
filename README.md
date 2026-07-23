@@ -6,7 +6,7 @@
 - **언어 중립 구조**(HTML 템플릿 + JSON 스키마) → 나중에 **WMS(화물관리 시스템)** 스택이 무엇이든 붙일 수 있습니다.
 - 산출물: **HTML**(미리보기·화면) 및 **PDF**(발급·인쇄).
 
-## 지원 서식 (5종)
+## 지원 서식 (10종)
 
 | 서식코드 | 문서명 | 용도 |
 |----------|--------|------|
@@ -15,6 +15,15 @@
 | `notice` | 안내문(공문) | 화주 대상 요율 인상 등 안내 |
 | `power-of-attorney` | 위임장 | 통관고유부호·해외거래처부호 등록 위임 (별지 제7호서식) |
 | `usage-description` | 용도설명서 | 세관 제출용 품목 용도 설명 |
+| `loi-telex-release` | LOI - Telex Release | 텔렉스 릴리즈 요청 보상장 |
+| `loi-email-release` | LOI - E-mail Release | 이메일 릴리즈 요청 보상장 (Evergreen 등) |
+| `loi-obl-surrender` | LOI - OBL Surrender→Telex | 원본 B/L 회수 후 텔렉스 릴리즈 |
+| `loi-bl-amendment` | LOI - B/L Amendment | B/L 정정 요청 보상장 |
+| `reefer-booking` | Reefer Booking Table | 냉동 컨테이너 부킹·온도 설정(PTI) |
+
+> **LOI(보상장) 참고**: 선사별 법적 보상 문구는 원문을 보존합니다. 레터헤드·선적정보표·서명란만
+> 통일하고, 약관 본문은 각 서식에 내장(필요 시 `loi.clauses`로 대체 가능)됩니다.
+> 4종 LOI는 공통 스키마 `schemas/loi.schema.json`을 사용합니다.
 
 ## 디렉터리 구조
 
