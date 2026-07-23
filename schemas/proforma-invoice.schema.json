@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "proforma-invoice",
+  "title": "Proforma Invoice (견적송장)",
+  "type": "object",
+  "required": ["proforma"],
+  "properties": {
+    "proforma": {
+      "type": "object",
+      "required": ["items"],
+      "properties": {
+        "to": { "type": "string", "description": "수신처" },
+        "date": { "type": "string", "description": "발행일" },
+        "poNo": { "type": "string", "description": "P.O 번호" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "description": { "type": "string" },
+              "quantity": { "type": "string" },
+              "unitPrice": { "type": "string" },
+              "amount": { "type": "string" }
+            }
+          }
+        },
+        "total": {
+          "type": "object",
+          "properties": { "quantity": { "type": "string" }, "amount": { "type": "string" } }
+        },
+        "priceTerms": { "type": "string", "description": "가격조건 (예: C&F HONG KONG US$180)" },
+        "terms": { "type": "array", "items": { "type": "string" }, "description": "결제/거래 조건 항목" },
+        "bank": {
+          "type": "object",
+          "properties": {
+            "accountName": { "type": "string" },
+            "bankName": { "type": "string" },
+            "branch": { "type": "string" },
+            "swift": { "type": "string" },
+            "accountNumber": { "type": "string" }
+          }
+        },
+        "acceptedBy": { "type": "string", "description": "승인자. 미지정 시 회사명" }
+      }
+    }
+  }
+}

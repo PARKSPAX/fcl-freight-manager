@@ -1,0 +1,44 @@
+{{!-- 서식: Shipping Certificate (선사 발행 선적증명, ONE 등) --}}
+<div class="page">
+  {{> letterhead}}
+  <div class="doc-title" style="font-size:18pt; letter-spacing:4px;">SHIPPING CERTIFICATE</div>
+
+  <div class="doc-body cert-body">
+    <div class="cert-meta"><span class="k">ISSUE DATE</span>: {{cert.issueDate}}</div>
+    <div class="cert-meta"><span class="k">BILL OF LADING NO.</span>: {{cert.blNo}}</div>
+    <div class="cert-meta"><span class="k">CARRYING VESSEL NAME / VOY</span>: {{cert.vesselVoyage}}</div>
+    <div class="cert-meta"><span class="k">PORT OF LOADING</span>: {{cert.portOfLoading}}</div>
+    <div class="cert-meta"><span class="k">PORT OF DISCHARGE</span>: {{cert.portOfDischarge}}</div>
+    <div class="cert-meta"><span class="k">PLACE OF DELIVERY</span>: {{cert.placeOfDelivery}}</div>
+    <div class="cert-meta"><span class="k">SHIPPED ON BOARD DATE</span>: {{cert.shippedOnBoardDate}}</div>
+
+    <hr class="doc-rule">
+    <p><b>TO WHOM IT MAY CONCERN</b></p>
+    <p>WITH REGARD TO THE ABOVE-MENTIONED SHIPMENT, WE HEREBY CERTIFY THAT:</p>
+    <div style="white-space:pre-line; margin:8px 0;">{{cert.certifyText}}</div>
+    {{#if cert.freeTime}}<p><b>Free time: DEM/DET :</b> {{cert.freeTime}}</p>{{/if}}
+
+    {{#if cert.customerReference}}
+    <table class="form-table" style="margin-top:10px;">
+      <tr><th style="text-align:left;">COLUMN FOR CUSTOMER REFERENCE ONLY **</th></tr>
+      <tr><td class="field" style="min-height:40px;">{{cert.customerReference}}</td></tr>
+    </table>
+    {{/if}}
+
+    <p class="note-small" style="margin-top:10px;">
+      ** Information contained herein is declared by the shipper for reference only and is not a part of
+      certification by the carrier.
+    </p>
+
+    <div class="cert-issuer">
+      <div><b>{{#if cert.issuer}}{{cert.issuer}}{{else}}Ocean Network Express (Korea) Co., Ltd.{{/if}}</b></div>
+      <div class="seal-box">
+        …………………………………………………
+        {{#if company.sealDataUri}}<img class="seal" src="{{company.sealDataUri}}" alt="seal">{{/if}}
+      </div>
+      <div>{{#if cert.issuerTitle}}{{cert.issuerTitle}}{{else}}Manager{{/if}}</div>
+    </div>
+  </div>
+
+  {{> footer}}
+</div>

@@ -1,0 +1,21 @@
+{
+  "template": "packing-list",
+  "meta": { "documentNo": "HMM-140319", "issueDate": "2014-03-19" },
+  "packing": {
+    "shipper": "PAX SOLUTION CO., LTD.",
+    "consignee": "",
+    "buyer": "SAME AS CONSIGNEE",
+    "invoiceNoDate": "HMM-140319  MAR.19 2014",
+    "departureDate": "",
+    "vesselVoyage": "",
+    "from": "",
+    "to": "",
+    "otherReference": "",
+    "items": [
+      { "mark": "N/M", "description": "1 LOTS OF", "quantity": "", "netWeight": "", "grossWeight": "0 KGS", "measurement": "40 CBM" }
+    ],
+    "total": { "quantity": "0 PKG", "netWeight": "", "grossWeight": "0 KGS", "measurement": "40 CBM" },
+    "containerSeal": "CRXU720385 / S0070112",
+    "signedBy": "PAX SOLUTION CO., LTD."
+  }
+}

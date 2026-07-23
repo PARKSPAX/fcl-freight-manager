@@ -1,0 +1,18 @@
+{
+  "template": "shipping-certificate",
+  "meta": { "documentNo": "ONEYPUSE01218500", "issueDate": "2024-02-07" },
+  "cert": {
+    "issueDate": "2024.02.07",
+    "blNo": "ONEYPUSE01218500",
+    "vesselVoyage": "MARGARET RIVER BRIDGE / 021S",
+    "portOfLoading": "PUSAN",
+    "portOfDischarge": "HAI PHONG",
+    "placeOfDelivery": "HAI PHONG",
+    "shippedOnBoardDate": "06 FEB 2024",
+    "certifyText": "(선사 certify 사항 기재)",
+    "freeTime": "DEM/DET : 14/7 DAYS at destination",
+    "customerReference": "(LC No 등 화주가 제공한 일반사항 기재)",
+    "issuer": "Ocean Network Express (Korea) Co., Ltd.",
+    "issuerTitle": "Manager"
+  }
+}

@@ -1,0 +1,69 @@
+{{!-- 서식: Commercial Invoice (상업송장) --}}
+<div class="page">
+  {{> letterhead}}
+  <div class="doc-title" style="font-size:18pt; letter-spacing:3px;">COMMERCIAL INVOICE</div>
+
+  <div class="doc-body">
+    <table class="trade-parties">
+      <tr>
+        <td style="width:55%"><span class="plabel">Shipper / Exporter</span>{{invoice.shipper}}</td>
+        <td><span class="plabel">Invoice No. and Date</span>{{invoice.invoiceNoDate}}</td>
+      </tr>
+      <tr>
+        <td rowspan="2"><span class="plabel">Consignee</span>{{invoice.consignee}}</td>
+        <td><span class="plabel">Buyer (if other than consignee)</span>{{#if invoice.buyer}}{{invoice.buyer}}{{else}}SAME AS CONSIGNEE{{/if}}</td>
+      </tr>
+      <tr><td><span class="plabel">Other Reference</span>{{invoice.otherReference}}</td></tr>
+      <tr>
+        <td><span class="plabel">Vessel / Voyage No.</span>{{invoice.vesselVoyage}}</td>
+        <td><span class="plabel">Departure Date</span>{{invoice.departureDate}}</td>
+      </tr>
+      <tr>
+        <td><span class="plabel">From</span>{{invoice.from}}</td>
+        <td><span class="plabel">To</span>{{invoice.to}}</td>
+      </tr>
+      {{#if invoice.terms}}<tr><td colspan="2"><span class="plabel">Terms</span>{{invoice.terms}}</td></tr>{{/if}}
+    </table>
+
+    <table class="items">
+      <tr>
+        <th>Shipping Mark</th><th>Goods Description</th><th>Quantity</th>
+        <th>Unit Price</th><th>Amount</th><th>Gross Weight</th><th>Measurement</th>
+      </tr>
+      {{#each invoice.items}}
+      <tr>
+        <td class="ctr">{{this.mark}}</td>
+        <td>{{this.description}}</td>
+        <td class="num">{{this.quantity}}</td>
+        <td class="num">{{this.unitPrice}}</td>
+        <td class="num">{{this.amount}}</td>
+        <td class="num">{{this.grossWeight}}</td>
+        <td class="num">{{this.measurement}}</td>
+      </tr>
+      {{/each}}
+      <tr class="total-row">
+        <td colspan="2" class="ctr">TOTAL</td>
+        <td class="num">{{invoice.total.quantity}}</td>
+        <td></td>
+        <td class="num">{{invoice.total.amount}}</td>
+        <td class="num">{{invoice.total.grossWeight}}</td>
+        <td class="num">{{invoice.total.measurement}}</td>
+      </tr>
+    </table>
+
+    <table class="form-table" style="margin-top:10px;">
+      <tr>
+        <td class="row-head" style="width:200px;">*** Container No. / Seal No. ***</td>
+        <td class="field">{{invoice.containerSeal}}</td>
+      </tr>
+    </table>
+
+    <div class="sign-area" style="text-align:right; margin-top:24px;">
+      <div class="signer seal-box" style="font-size:11pt;">Signed by &nbsp; {{#if invoice.signedBy}}{{invoice.signedBy}}{{else}}{{company.nameEn}}{{/if}}
+        {{#if company.sealDataUri}}<img class="seal" src="{{company.sealDataUri}}" alt="seal">{{/if}}
+      </div>
+    </div>
+  </div>
+
+  {{> footer}}
+</div>

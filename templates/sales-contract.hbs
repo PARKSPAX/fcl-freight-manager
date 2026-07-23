@@ -1,0 +1,68 @@
+{{!-- 서식: Sales Contract (매매계약서) --}}
+<div class="page">
+  {{> letterhead}}
+  <div class="doc-title" style="font-size:18pt; letter-spacing:3px;">SALES CONTRACT</div>
+
+  <div class="doc-body">
+    <p style="line-height:1.7;">
+      This is to confirm our sale to you as buyer, and your purchase from us as seller, of the
+      undermentioned goods to the following terms and conditions, which are expressly agreed to and form
+      an integral part of this contract.
+    </p>
+
+    <table class="trade-parties">
+      <tr>
+        <td style="width:60%"><span class="plabel">Buyer Name &amp; Address</span>{{contract.buyer}}</td>
+        <td>
+          <span class="plabel">Date</span>{{contract.date}}
+          <div style="margin-top:8px;"><span class="plabel">Contract No.</span>{{contract.contractNo}}</div>
+        </td>
+      </tr>
+    </table>
+
+    <table class="items">
+      <tr><th>Description of Goods</th><th>Quantity</th><th>Unit Price</th><th>Amount</th></tr>
+      {{#each contract.items}}
+      <tr>
+        <td>{{this.description}}</td>
+        <td class="num">{{this.quantity}}</td>
+        <td class="num">{{this.unitPrice}}</td>
+        <td class="num">{{this.amount}}</td>
+      </tr>
+      {{/each}}
+      <tr class="total-row"><td class="ctr">TOTAL</td><td class="num">{{contract.total.quantity}}</td><td></td><td class="num">{{contract.total.amount}}</td></tr>
+    </table>
+
+    <div class="terms-list" style="margin-top:12px;">
+      <div class="trow"><span class="tk">1. TERMS OF PAYMENT</span><span>: {{contract.terms.payment}}</span></div>
+      <div class="trow"><span class="tk">2. SHIPMENT DATE</span><span>: {{contract.terms.shipmentDate}}</span></div>
+      <div class="trow"><span class="tk">3. PORT OF LOADING</span><span>: {{contract.terms.portOfLoading}}</span></div>
+      <div class="trow"><span class="tk">4. PORT OF DESTINATION</span><span>: {{contract.terms.portOfDestination}}</span></div>
+      <div class="trow"><span class="tk">5. PACKING</span><span>: {{contract.terms.packing}}</span></div>
+      <div class="trow"><span class="tk">6. TRANSSHIPMENT</span><span>: {{contract.terms.transshipment}}</span></div>
+      <div class="trow"><span class="tk">7. PARTIAL SHIPMENT</span><span>: {{contract.terms.partialShipment}}</span></div>
+      <div class="trow"><span class="tk">8. OTHER TERMS &amp; CONDITIONS</span><span>: {{contract.terms.other}}</span></div>
+    </div>
+
+    {{#if contract.bank}}
+    <table class="form-table" style="margin-top:12px; width:75%;">
+      <tr><th colspan="2" style="text-align:left;">9. ADVISING BANK &amp; ADDRESS</th></tr>
+      <tr><td class="row-head">ACCOUNT NAME</td><td class="field">{{contract.bank.accountName}}</td></tr>
+      <tr><td class="row-head">BANK NAME</td><td class="field">{{contract.bank.bankName}}</td></tr>
+      <tr><td class="row-head">BRANCH / CITY</td><td class="field">{{contract.bank.branch}}</td></tr>
+      <tr><td class="row-head">SWIFT</td><td class="field">{{contract.bank.swift}}</td></tr>
+      <tr><td class="row-head">ACCOUNT NUMBER</td><td class="field">{{contract.bank.accountNumber}}</td></tr>
+    </table>
+    {{/if}}
+
+    <div class="two-sign">
+      <div class="col"><div class="line seal-box">SIGNED BY BUYER
+        </div></div>
+      <div class="col"><div class="line seal-box">SIGNED BY SELLER
+        {{#if company.sealDataUri}}<img class="seal" src="{{company.sealDataUri}}" alt="seal">{{/if}}
+        </div></div>
+    </div>
+  </div>
+
+  {{> footer}}
+</div>

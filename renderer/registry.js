@@ -71,6 +71,41 @@ export const REGISTRY = {
     schema: "schemas/reefer-booking.schema.json",
     sample: "samples/reefer-booking.json",
   },
+  "shipping-certificate": {
+    labelKr: "선적증명서",
+    labelEn: "Shipping Certificate",
+    template: "templates/shipping-certificate.hbs",
+    schema: "schemas/shipping-certificate.schema.json",
+    sample: "samples/shipping-certificate.json",
+  },
+  "commercial-invoice": {
+    labelKr: "상업송장",
+    labelEn: "Commercial Invoice",
+    template: "templates/commercial-invoice.hbs",
+    schema: "schemas/commercial-invoice.schema.json",
+    sample: "samples/commercial-invoice.json",
+  },
+  "packing-list": {
+    labelKr: "포장명세서",
+    labelEn: "Packing List",
+    template: "templates/packing-list.hbs",
+    schema: "schemas/packing-list.schema.json",
+    sample: "samples/packing-list.json",
+  },
+  "proforma-invoice": {
+    labelKr: "견적송장",
+    labelEn: "Proforma Invoice",
+    template: "templates/proforma-invoice.hbs",
+    schema: "schemas/proforma-invoice.schema.json",
+    sample: "samples/proforma-invoice.json",
+  },
+  "sales-contract": {
+    labelKr: "매매계약서",
+    labelEn: "Sales Contract",
+    template: "templates/sales-contract.hbs",
+    schema: "schemas/sales-contract.schema.json",
+    sample: "samples/sales-contract.json",
+  },
 };
 
 export const TEMPLATE_KEYS = Object.keys(REGISTRY);

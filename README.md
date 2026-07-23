@@ -6,7 +6,7 @@
 - **언어 중립 구조**(HTML 템플릿 + JSON 스키마) → 나중에 **WMS(화물관리 시스템)** 스택이 무엇이든 붙일 수 있습니다.
 - 산출물: **HTML**(미리보기·화면) 및 **PDF**(발급·인쇄).
 
-## 지원 서식 (10종)
+## 지원 서식 (15종)
 
 | 서식코드 | 문서명 | 용도 |
 |----------|--------|------|
@@ -20,6 +20,11 @@
 | `loi-obl-surrender` | LOI - OBL Surrender→Telex | 원본 B/L 회수 후 텔렉스 릴리즈 |
 | `loi-bl-amendment` | LOI - B/L Amendment | B/L 정정 요청 보상장 |
 | `reefer-booking` | Reefer Booking Table | 냉동 컨테이너 부킹·온도 설정(PTI) |
+| `shipping-certificate` | Shipping Certificate | 선사 발행 선적증명서 (ONE 등) |
+| `commercial-invoice` | Commercial Invoice | 상업송장 |
+| `packing-list` | Packing List | 포장명세서 |
+| `proforma-invoice` | Proforma Invoice | 견적송장 |
+| `sales-contract` | Sales Contract | 매매계약서 |
 
 > **LOI(보상장) 참고**: 선사별 법적 보상 문구는 원문을 보존합니다. 레터헤드·선적정보표·서명란만
 > 통일하고, 약관 본문은 각 서식에 내장(필요 시 `loi.clauses`로 대체 가능)됩니다.

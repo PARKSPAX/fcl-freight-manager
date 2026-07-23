@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "shipping-certificate",
+  "title": "Shipping Certificate (선적증명서)",
+  "type": "object",
+  "required": ["cert"],
+  "properties": {
+    "cert": {
+      "type": "object",
+      "required": ["blNo", "issueDate"],
+      "properties": {
+        "issueDate": { "type": "string", "description": "발행일" },
+        "blNo": { "type": "string", "description": "B/L 번호" },
+        "vesselVoyage": { "type": "string", "description": "선명/항차" },
+        "portOfLoading": { "type": "string", "description": "선적항" },
+        "portOfDischarge": { "type": "string", "description": "양하항" },
+        "placeOfDelivery": { "type": "string", "description": "인도지" },
+        "shippedOnBoardDate": { "type": "string", "description": "본선적재일" },
+        "certifyText": { "type": "string", "description": "선사 인증(certify) 사항" },
+        "freeTime": { "type": "string", "description": "Free time DEM/DET (예: 14/7 DAYS)" },
+        "customerReference": { "type": "string", "description": "화주 참조사항 (LC No 등)" },
+        "issuer": { "type": "string", "description": "발행자. 미지정 시 Ocean Network Express (Korea) Co., Ltd." },
+        "issuerTitle": { "type": "string", "description": "발행자 직책. 미지정 시 Manager" }
+      }
+    }
+  }
+}

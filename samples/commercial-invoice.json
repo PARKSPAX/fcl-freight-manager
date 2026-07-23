@@ -1,0 +1,22 @@
+{
+  "template": "commercial-invoice",
+  "meta": { "documentNo": "", "issueDate": "2024-03-19" },
+  "invoice": {
+    "shipper": "PAX SOLUTION CO., LTD.",
+    "consignee": "",
+    "buyer": "SAME AS CONSIGNEE",
+    "invoiceNoDate": "",
+    "departureDate": "",
+    "vesselVoyage": "",
+    "from": "BUSAN, KOREA",
+    "to": "",
+    "otherReference": "",
+    "terms": "CNF TERMS",
+    "items": [
+      { "mark": "N/M", "description": "1 LOTS OF", "quantity": "", "unitPrice": "", "amount": "", "grossWeight": "9,960 KGS", "measurement": "40 CBM" }
+    ],
+    "total": { "quantity": "0 PKG", "amount": "USD 0", "grossWeight": "9,960 KGS", "measurement": "40 CBM" },
+    "containerSeal": "",
+    "signedBy": "PAX SOLUTION CO., LTD."
+  }
+}

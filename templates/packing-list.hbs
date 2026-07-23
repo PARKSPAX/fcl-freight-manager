@@ -1,0 +1,66 @@
+{{!-- 서식: Packing List (포장명세서) --}}
+<div class="page">
+  {{> letterhead}}
+  <div class="doc-title" style="font-size:18pt; letter-spacing:3px;">PACKING LIST</div>
+
+  <div class="doc-body">
+    <table class="trade-parties">
+      <tr>
+        <td style="width:55%"><span class="plabel">Shipper / Exporter</span>{{packing.shipper}}</td>
+        <td><span class="plabel">Invoice No. and Date</span>{{packing.invoiceNoDate}}</td>
+      </tr>
+      <tr>
+        <td rowspan="2"><span class="plabel">Consignee</span>{{packing.consignee}}</td>
+        <td><span class="plabel">Buyer (if other than consignee)</span>{{#if packing.buyer}}{{packing.buyer}}{{else}}SAME AS CONSIGNEE{{/if}}</td>
+      </tr>
+      <tr><td><span class="plabel">Other Reference</span>{{packing.otherReference}}</td></tr>
+      <tr>
+        <td><span class="plabel">Vessel / Voyage No.</span>{{packing.vesselVoyage}}</td>
+        <td><span class="plabel">Departure Date</span>{{packing.departureDate}}</td>
+      </tr>
+      <tr>
+        <td><span class="plabel">From</span>{{packing.from}}</td>
+        <td><span class="plabel">To</span>{{packing.to}}</td>
+      </tr>
+    </table>
+
+    <table class="items">
+      <tr>
+        <th>Shipping Mark</th><th>Goods Description</th><th>Quantity</th>
+        <th>Net Weight</th><th>Gross Weight</th><th>Measurement</th>
+      </tr>
+      {{#each packing.items}}
+      <tr>
+        <td class="ctr">{{this.mark}}</td>
+        <td>{{this.description}}</td>
+        <td class="num">{{this.quantity}}</td>
+        <td class="num">{{this.netWeight}}</td>
+        <td class="num">{{this.grossWeight}}</td>
+        <td class="num">{{this.measurement}}</td>
+      </tr>
+      {{/each}}
+      <tr class="total-row">
+        <td colspan="2" class="ctr">TOTAL</td>
+        <td class="num">{{packing.total.quantity}}</td>
+        <td class="num">{{packing.total.netWeight}}</td>
+        <td class="num">{{packing.total.grossWeight}}</td>
+        <td class="num">{{packing.total.measurement}}</td>
+      </tr>
+    </table>
+
+    <table class="form-table" style="margin-top:10px;">
+      <tr>
+        <td class="row-head" style="width:200px;">*** Container No. / Seal No. ***</td>
+        <td class="field">{{packing.containerSeal}}</td>
+      </tr>
+    </table>
+
+    <div class="sign-area" style="text-align:right; margin-top:24px;">
+      <div class="signer seal-box" style="font-size:11pt;">Signed by &nbsp; {{#if packing.signedBy}}{{packing.signedBy}}{{else}}{{company.nameEn}}{{/if}}
+        {{#if company.sealDataUri}}<img class="seal" src="{{company.sealDataUri}}" alt="seal">{{/if}}
+      </div>
+    </div>
+  </div>
+
+  {{> footer}}
+</div>

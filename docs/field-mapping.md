@@ -120,3 +120,55 @@
 | `reefer.temperature` | 설정 온도/단위 (예: -25'C) |
 | `reefer.ventilation` | 개방율(VENT)/단위 |
 | `reefer.remark` | 비고 |
+
+---
+
+## 11. `shipping-certificate` — 선적증명서
+
+| 필드 | 설명 |
+|------|------|
+| `cert.issueDate` | 발행일 |
+| `cert.blNo` | B/L 번호 |
+| `cert.vesselVoyage` | 선명/항차 |
+| `cert.portOfLoading` / `cert.portOfDischarge` / `cert.placeOfDelivery` | 선적항 / 양하항 / 인도지 |
+| `cert.shippedOnBoardDate` | 본선적재일 |
+| `cert.certifyText` | 선사 인증 사항 |
+| `cert.freeTime` | Free time DEM/DET |
+| `cert.customerReference` | 화주 참조사항 (LC No 등) |
+| `cert.issuer` / `cert.issuerTitle` | 발행자 / 직책 (미지정 시 ONE / Manager) |
+
+## 12·13. `commercial-invoice` / `packing-list` — 상업송장 / 포장명세서
+
+두 서식은 당사자·선적 정보 구조가 동일합니다 (`invoice.*` / `packing.*`).
+
+| 필드 | 설명 |
+|------|------|
+| `shipper`, `consignee`, `buyer` | 송하인 / 수하인 / 구매자(미지정 시 SAME AS CONSIGNEE) |
+| `invoiceNoDate`, `departureDate`, `vesselVoyage` | 송장번호·일자 / 출항일 / 선명·항차 |
+| `from`, `to`, `otherReference` | 출발지 / 도착지 / 기타참조 |
+| `items[]` | 상업송장: `mark,description,quantity,unitPrice,amount,grossWeight,measurement`<br>포장명세서: `mark,description,quantity,netWeight,grossWeight,measurement` |
+| `total` | 합계 (수량/금액/중량/용적) |
+| `containerSeal`, `signedBy` | 컨테이너·씰 번호 / 서명자(미지정 시 회사명) |
+| `invoice.terms` | (상업송장) 가격조건 |
+
+## 14. `proforma-invoice` — 견적송장
+
+| 필드 | 설명 |
+|------|------|
+| `proforma.to` / `proforma.date` / `proforma.poNo` | 수신처 / 발행일 / P.O 번호 |
+| `proforma.items[]` | `description, quantity, unitPrice, amount` |
+| `proforma.total` | 합계 (quantity, amount) |
+| `proforma.priceTerms` | 가격조건 |
+| `proforma.terms[]` | 결제/거래 조건 항목 (배열) |
+| `proforma.bank` | 은행: `accountName, bankName, branch, swift, accountNumber` |
+| `proforma.acceptedBy` | 승인자 (미지정 시 회사명) |
+
+## 15. `sales-contract` — 매매계약서
+
+| 필드 | 설명 |
+|------|------|
+| `contract.buyer` / `contract.date` / `contract.contractNo` | 구매자 / 계약일 / 계약번호 |
+| `contract.items[]` | `description, quantity, unitPrice, amount` |
+| `contract.total` | 합계 (quantity, amount) |
+| `contract.terms` | `payment, shipmentDate, portOfLoading, portOfDestination, packing, transshipment, partialShipment, other` |
+| `contract.bank` | 은행 정보 (proforma와 동일 구조) |

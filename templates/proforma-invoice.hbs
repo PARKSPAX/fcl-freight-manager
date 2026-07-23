@@ -1,0 +1,49 @@
+{{!-- 서식: Proforma Invoice (견적송장) --}}
+<div class="page">
+  {{> letterhead}}
+  <div class="doc-title" style="font-size:18pt; letter-spacing:3px;">PROFORMA INVOICE</div>
+
+  <div class="doc-body">
+    <div class="meta-line"><span class="label">TO :</span> {{proforma.to}}</div>
+    <div class="meta-line"><span class="label">DATE :</span> {{proforma.date}}</div>
+    <div class="meta-line"><span class="label">P.O NO :</span> {{proforma.poNo}}</div>
+
+    <table class="items" style="margin-top:12px;">
+      <tr><th>Description</th><th>Quantity</th><th>Unit Price</th><th>Amount</th></tr>
+      {{#each proforma.items}}
+      <tr>
+        <td>{{this.description}}</td>
+        <td class="num">{{this.quantity}}</td>
+        <td class="num">{{this.unitPrice}}</td>
+        <td class="num">{{this.amount}}</td>
+      </tr>
+      {{/each}}
+      <tr class="total-row"><td class="ctr">TOTAL AMOUNT</td><td class="num">{{proforma.total.quantity}}</td><td></td><td class="num">{{proforma.total.amount}}</td></tr>
+    </table>
+
+    <div class="center-tag" style="letter-spacing:2px; text-align:left; margin:14px 0 6px;">TERMS &amp; CONDITIONS</div>
+    <div class="terms-list">
+      {{#if proforma.priceTerms}}<div class="trow"><span class="tk">PRICE</span><span>: {{proforma.priceTerms}}</span></div>{{/if}}
+      {{#each proforma.terms}}<div>· {{this}}</div>{{/each}}
+    </div>
+
+    {{#if proforma.bank}}
+    <table class="form-table" style="margin-top:12px; width:70%;">
+      <tr><th colspan="2" style="text-align:left;">BANK</th></tr>
+      <tr><td class="row-head">ACCOUNT NAME</td><td class="field">{{proforma.bank.accountName}}</td></tr>
+      <tr><td class="row-head">BANK NAME</td><td class="field">{{proforma.bank.bankName}}</td></tr>
+      <tr><td class="row-head">BRANCH / CITY</td><td class="field">{{proforma.bank.branch}}</td></tr>
+      <tr><td class="row-head">SWIFT</td><td class="field">{{proforma.bank.swift}}</td></tr>
+      <tr><td class="row-head">ACCOUNT NUMBER</td><td class="field">{{proforma.bank.accountNumber}}</td></tr>
+    </table>
+    {{/if}}
+
+    <div class="sign-area" style="text-align:right; margin-top:20px;">
+      <div class="signer seal-box" style="font-size:11pt;">Accepted by &nbsp; {{#if proforma.acceptedBy}}{{proforma.acceptedBy}}{{else}}{{company.nameEn}}{{/if}}
+        {{#if company.sealDataUri}}<img class="seal" src="{{company.sealDataUri}}" alt="seal">{{/if}}
+      </div>
+    </div>
+  </div>
+
+  {{> footer}}
+</div>

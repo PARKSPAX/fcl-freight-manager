@@ -1,0 +1,26 @@
+{
+  "template": "proforma-invoice",
+  "meta": { "documentNo": "15-1113-01", "issueDate": "2015-11-13" },
+  "proforma": {
+    "to": "",
+    "date": "13rd November 2015",
+    "poNo": "15-1113-01",
+    "items": [
+      { "description": "", "quantity": "850", "unitPrice": "180", "amount": "153,000" }
+    ],
+    "total": { "quantity": "850", "amount": "153,000" },
+    "priceTerms": "C&F : HONG KONG : US$180",
+    "terms": [
+      "50% DEPOSIT UPON RECEIPT OF PROFORMA INVOICE",
+      "50% BALANCE ONCE SHIPPING SCHEDULE HAS BEEN BOOKED"
+    ],
+    "bank": {
+      "accountName": "",
+      "bankName": "",
+      "branch": "",
+      "swift": "",
+      "accountNumber": ""
+    },
+    "acceptedBy": ""
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "template": "sales-contract",
+  "meta": { "documentNo": "DS-15-1116", "issueDate": "2015-11-16" },
+  "contract": {
+    "buyer": "",
+    "date": "NOV.16, 2015",
+    "contractNo": "DS-15-1116",
+    "items": [
+      { "description": "", "quantity": "850", "unitPrice": "18,600", "amount": "15,810,000" }
+    ],
+    "total": { "quantity": "1 LOT", "amount": "15,810,000" },
+    "terms": {
+      "payment": "CFR PORT OSAKA",
+      "shipmentDate": "DEC.1, 2015",
+      "portOfLoading": "BUSAN, KOREA",
+      "portOfDestination": "OSAKA, JAPAN",
+      "packing": "EXPORT STANDARD PACKING",
+      "transshipment": "PERMITTED",
+      "partialShipment": "PERMITTED",
+      "other": "MORE OR LESS 10% IN QUANTITY AND AMOUNT IS ACCEPTABLE"
+    },
+    "bank": {
+      "accountName": "",
+      "bankName": "",
+      "branch": "",
+      "swift": "",
+      "accountNumber": ""
+    }
+  }
+}

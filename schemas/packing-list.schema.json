@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "packing-list",
+  "title": "Packing List (포장명세서)",
+  "type": "object",
+  "required": ["packing"],
+  "properties": {
+    "packing": {
+      "type": "object",
+      "required": ["shipper", "consignee", "items"],
+      "properties": {
+        "shipper": { "type": "string", "description": "송하인/수출자" },
+        "consignee": { "type": "string", "description": "수하인" },
+        "buyer": { "type": "string", "description": "구매자. 미지정 시 SAME AS CONSIGNEE" },
+        "invoiceNoDate": { "type": "string", "description": "송장번호 및 일자" },
+        "departureDate": { "type": "string", "description": "출항일" },
+        "vesselVoyage": { "type": "string", "description": "선명/항차" },
+        "from": { "type": "string", "description": "출발지" },
+        "to": { "type": "string", "description": "도착지" },
+        "otherReference": { "type": "string", "description": "기타 참조" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "mark": { "type": "string", "description": "화인" },
+              "description": { "type": "string", "description": "품명" },
+              "quantity": { "type": "string", "description": "수량" },
+              "netWeight": { "type": "string", "description": "순중량" },
+              "grossWeight": { "type": "string", "description": "총중량" },
+              "measurement": { "type": "string", "description": "용적" }
+            }
+          }
+        },
+        "total": {
+          "type": "object",
+          "properties": {
+            "quantity": { "type": "string" },
+            "netWeight": { "type": "string" },
+            "grossWeight": { "type": "string" },
+            "measurement": { "type": "string" }
+          }
+        },
+        "containerSeal": { "type": "string", "description": "컨테이너/씰 번호" },
+        "signedBy": { "type": "string", "description": "서명자. 미지정 시 회사명" }
+      }
+    }
+  }
+}

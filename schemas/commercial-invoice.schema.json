@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "commercial-invoice",
+  "title": "Commercial Invoice (상업송장)",
+  "type": "object",
+  "required": ["invoice"],
+  "properties": {
+    "invoice": {
+      "type": "object",
+      "required": ["shipper", "consignee", "items"],
+      "properties": {
+        "shipper": { "type": "string", "description": "송하인/수출자" },
+        "consignee": { "type": "string", "description": "수하인" },
+        "buyer": { "type": "string", "description": "구매자(수하인과 다를 경우). 미지정 시 SAME AS CONSIGNEE" },
+        "invoiceNoDate": { "type": "string", "description": "송장번호 및 일자" },
+        "departureDate": { "type": "string", "description": "출항일" },
+        "vesselVoyage": { "type": "string", "description": "선명/항차" },
+        "from": { "type": "string", "description": "출발지" },
+        "to": { "type": "string", "description": "도착지" },
+        "otherReference": { "type": "string", "description": "기타 참조" },
+        "terms": { "type": "string", "description": "가격조건 (예: CNF)" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "mark": { "type": "string", "description": "화인 (예: N/M)" },
+              "description": { "type": "string", "description": "품명" },
+              "quantity": { "type": "string", "description": "수량" },
+              "unitPrice": { "type": "string", "description": "단가" },
+              "amount": { "type": "string", "description": "금액" },
+              "grossWeight": { "type": "string", "description": "총중량" },
+              "measurement": { "type": "string", "description": "용적" }
+            }
+          }
+        },
+        "total": {
+          "type": "object",
+          "properties": {
+            "quantity": { "type": "string" },
+            "amount": { "type": "string" },
+            "grossWeight": { "type": "string" },
+            "measurement": { "type": "string" }
+          }
+        },
+        "containerSeal": { "type": "string", "description": "컨테이너/씰 번호" },
+        "signedBy": { "type": "string", "description": "서명자. 미지정 시 회사명" }
+      }
+    }
+  }
+}

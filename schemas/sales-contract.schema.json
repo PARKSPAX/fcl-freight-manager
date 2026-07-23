@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "sales-contract",
+  "title": "Sales Contract (매매계약서)",
+  "type": "object",
+  "required": ["contract"],
+  "properties": {
+    "contract": {
+      "type": "object",
+      "required": ["buyer", "items"],
+      "properties": {
+        "buyer": { "type": "string", "description": "구매자 명/주소" },
+        "date": { "type": "string", "description": "계약일" },
+        "contractNo": { "type": "string", "description": "계약번호" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "description": { "type": "string" },
+              "quantity": { "type": "string" },
+              "unitPrice": { "type": "string" },
+              "amount": { "type": "string" }
+            }
+          }
+        },
+        "total": {
+          "type": "object",
+          "properties": { "quantity": { "type": "string" }, "amount": { "type": "string" } }
+        },
+        "terms": {
+          "type": "object",
+          "properties": {
+            "payment": { "type": "string", "description": "결제조건 (예: CFR OSAKA)" },
+            "shipmentDate": { "type": "string" },
+            "portOfLoading": { "type": "string" },
+            "portOfDestination": { "type": "string" },
+            "packing": { "type": "string" },
+            "transshipment": { "type": "string" },
+            "partialShipment": { "type": "string" },
+            "other": { "type": "string" }
+          }
+        },
+        "bank": {
+          "type": "object",
+          "properties": {
+            "accountName": { "type": "string" },
+            "bankName": { "type": "string" },
+            "branch": { "type": "string" },
+            "swift": { "type": "string" },
+            "accountNumber": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}
