@@ -20,10 +20,24 @@ function fileToDataUri(relOrAbs) {
   return `data:${mime};base64,${fs.readFileSync(abs).toString("base64")}`;
 }
 
+// assets/ 에서 basename(logo/seal 등)에 맞는 이미지를 확장자 무관하게 자동 탐색.
+// 지정 경로가 있으면 그것을 우선 사용하고, 없으면 assets/<base>.{png,jpg,jpeg,svg,gif} 순으로 탐색.
+function resolveAsset(preferredPath, base) {
+  if (preferredPath) {
+    const uri = fileToDataUri(preferredPath);
+    if (uri) return uri;
+  }
+  for (const ext of [".png", ".jpg", ".jpeg", ".svg", ".gif"]) {
+    const uri = fileToDataUri(path.join("assets", base + ext));
+    if (uri) return uri;
+  }
+  return "";
+}
+
 function loadCompany() {
   const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "config/company.json"), "utf8"));
-  cfg.logoDataUri = fileToDataUri(cfg.logoPath);
-  cfg.sealDataUri = fileToDataUri(cfg.sealPath);
+  cfg.logoDataUri = resolveAsset(cfg.logoPath, "logo");
+  cfg.sealDataUri = resolveAsset(cfg.sealPath, "seal");
   return cfg;
 }
 
