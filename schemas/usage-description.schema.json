@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "usage-description",
+  "title": "용도설명서",
+  "description": "세관 제출용 품목 용도 설명서.",
+  "type": "object",
+  "required": ["usage"],
+  "properties": {
+    "usage": {
+      "type": "object",
+      "required": ["productNameKr", "functionUsage"],
+      "properties": {
+        "productNameKr": { "type": "string", "description": "품명(국문)" },
+        "productNameEn": { "type": "string", "description": "품명(영문)" },
+        "spec": { "type": "string", "description": "규격" },
+        "manufacturer": { "type": "string", "description": "제조국 / 제조자" },
+        "importer": {
+          "type": "object",
+          "properties": {
+            "company": { "type": "string", "description": "수입자 회사명" },
+            "bizNo": { "type": "string", "description": "사업자번호" }
+          }
+        },
+        "contact": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string", "description": "담당자" },
+            "dept": { "type": "string", "description": "부서" },
+            "phone": { "type": "string", "description": "전화번호" }
+          }
+        },
+        "blNo": { "type": "string", "description": "B/L No" },
+        "functionUsage": { "type": "string", "description": "기능 및 용도 설명" },
+        "photoDataUri": { "type": "string", "description": "품목 사진 data URI (선택)" },
+        "signer": { "type": "string", "description": "확인자/서명. 미지정 시 회사명" },
+        "date": { "type": "string", "description": "작성일" }
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "notice",
+  "title": "안내문(공문)",
+  "description": "화주 대상 요율 인상 등 안내 공문.",
+  "type": "object",
+  "required": ["notice"],
+  "properties": {
+    "notice": {
+      "type": "object",
+      "required": ["recipient", "title", "body", "date"],
+      "properties": {
+        "recipient": { "type": "string", "description": "수신 (예: 화주제위)" },
+        "sender": { "type": "string", "description": "발신. 미지정 시 회사명 사용" },
+        "senderKr": { "type": "string", "description": "서명란 한글 발신자. 미지정 시 회사 한글명" },
+        "title": { "type": "string", "description": "제목" },
+        "greeting": { "type": "string", "description": "인사말 (선택)" },
+        "body": { "type": "string", "description": "본문" },
+        "beforeListNote": { "type": "string", "description": "<아래> 목록 앞 추가 문단 (선택)" },
+        "items": {
+          "type": "array",
+          "description": "<아래> 항목 (적용대상/항목/금액/시기 등)",
+          "items": {
+            "type": "object",
+            "required": ["label", "value"],
+            "properties": {
+              "label": { "type": "string", "description": "항목명 (예: 적용대상)" },
+              "value": { "type": "string", "description": "값 (예: 전지역 수출 LCL 화물)" }
+            }
+          }
+        },
+        "closing": { "type": "string", "description": "맺음말 (예: 감사합니다.)" },
+        "date": { "type": "string", "description": "발신일" }
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "power-of-attorney",
+  "title": "위임장 (통관고유부호·해외거래처부호)",
+  "description": "관세청 별지 제7호서식. 통관고유부호/해외거래처부호 등록 위임.",
+  "type": "object",
+  "required": ["poa"],
+  "properties": {
+    "poa": {
+      "type": "object",
+      "required": ["principal", "date"],
+      "properties": {
+        "principal": {
+          "type": "object",
+          "description": "위임하는 사람(대표자)",
+          "required": ["companyNameKr", "ceoName"],
+          "properties": {
+            "companyNameKr": { "type": "string", "description": "상호(한글)" },
+            "ceoName": { "type": "string", "description": "대표자명" },
+            "bizRegNo": { "type": "string", "description": "사업자등록번호" },
+            "residentRegNo": { "type": "string", "description": "주민등록번호" },
+            "phone": { "type": "string", "description": "전화번호" },
+            "hp": { "type": "string", "description": "휴대전화" }
+          }
+        },
+        "delegation": {
+          "type": "object",
+          "description": "위임사항 체크 (true인 항목에 표시)",
+          "properties": {
+            "newCustomsCode": { "type": "boolean", "description": "통관고유부호 신규신청" },
+            "changeCustomsCode": { "type": "boolean", "description": "통관고유부호 변경신청" },
+            "successionCustomsCode": { "type": "boolean", "description": "통관고유부호 지위승계신청" },
+            "newOverseasCode": { "type": "boolean", "description": "해외거래처부호 신규신청" },
+            "changeOverseasCode": { "type": "boolean", "description": "해외거래처부호 변경신청" }
+          }
+        },
+        "infoAccessConsent": { "type": "boolean", "description": "행정정보 공동이용 열람 동의" },
+        "customsBroker": {
+          "type": "object",
+          "description": "위임받은 사람(관세사)",
+          "properties": {
+            "company": { "type": "string", "description": "관세사 상호" },
+            "name": { "type": "string", "description": "관세사 성명" },
+            "phone": { "type": "string", "description": "전화번호" }
+          }
+        },
+        "date": { "type": "string", "description": "위임일 (예: 2024 년 6 월 5 일)" }
+      }
+    }
+  }
+}

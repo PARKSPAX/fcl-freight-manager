@@ -1,0 +1,104 @@
+{{!-- 서식: ISF (Importer Security Filing 10+2) Worksheet / 미국향 수출 보안신고 --}}
+<div class="page">
+  {{> letterhead}}
+  <div class="doc-title" style="font-size:16pt; letter-spacing:2px;">Importer Security Filing (10+2) Worksheet</div>
+  <div class="doc-subtitle">
+    PLEASE SEND THIS WORKSHEET AND COMMERCIAL INVOICE TO YOUR CUSTOMER REPRESENTATIVE
+    AT LEAST 72 HOURS PRIOR TO LOADING ON BOARD A VESSEL AT FOREIGN ORIGIN PORT.
+  </div>
+
+  <div class="doc-body">
+    <table class="form-table">
+      <tr>
+        <th style="width:50%">1. Manufacturer's name &amp; address<div class="note-small">(The entity that last manufactures / assembles / produces the commodity)</div></th>
+        <th style="width:50%">2. Seller's name &amp; address<div class="note-small">(Name on Commercial Invoice)</div></th>
+      </tr>
+      <tr>
+        <td class="field">{{isf.manufacturer}}</td>
+        <td class="field">{{isf.seller}}</td>
+      </tr>
+      <tr>
+        <th>3. Buyer name &amp; address<div class="note-small">(Last entity the goods are sold to)</div></th>
+        <th>4. Ship-to name &amp; address<div class="note-small">(First delivery-to party to physically receive the goods)</div></th>
+      </tr>
+      <tr>
+        <td class="field">{{isf.buyer}}</td>
+        <td class="field">{{isf.shipTo}}</td>
+      </tr>
+      <tr>
+        <th>5. Container stuffing location name &amp; address</th>
+        <th>6. Consolidator (stuffer) name &amp; address</th>
+      </tr>
+      <tr>
+        <td class="field">{{isf.stuffingLocation}}</td>
+        <td class="field">{{isf.consolidator}}</td>
+      </tr>
+    </table>
+
+    <table class="form-table" style="margin-top:-1px;">
+      <tr>
+        <td class="row-head" rowspan="6">7. Importer / Consignee<div class="note-small">(IRS / EIN / SSN in the U.S.)</div></td>
+        <td class="row-head" style="width:150px;">8. Master B/L #</td>
+        <td class="field">{{isf.masterBL}}</td>
+      </tr>
+      <tr><td class="row-head">SCAC (Master B/L)</td><td class="field">{{isf.scacMaster}}</td></tr>
+      <tr><td class="row-head">House B/L #</td><td class="field">{{isf.houseBL}}</td></tr>
+      <tr><td class="row-head">SCAC &amp; AMS HBL #</td><td class="field">{{isf.scacAmsHbl}}</td></tr>
+      <tr><td class="row-head">Shipper / Seller Invoice #</td><td class="field">{{isf.invoiceNo}}</td></tr>
+      <tr><td class="row-head">Incoterms</td><td class="field">{{isf.incoterms}}</td></tr>
+    </table>
+
+    <table class="form-table" style="margin-top:-1px;">
+      <tr>
+        <td class="row-head" rowspan="4" style="vertical-align:top;">Importer / Consignee<br>name &amp; address</td>
+        <td class="row-head" style="width:150px;">Vessel / Voyage</td>
+        <td class="field" colspan="3">{{isf.vesselVoyage}}</td>
+      </tr>
+      <tr>
+        <td class="row-head">Container #</td>
+        <td class="field" colspan="3">{{isf.containerNo}}</td>
+      </tr>
+      <tr>
+        <td class="row-head">Port of Loading</td><td class="field">{{isf.portOfLoading}}</td>
+        <td class="row-head" style="width:110px;">Date of Departure</td><td class="field">{{isf.dateOfDeparture}}</td>
+      </tr>
+      <tr>
+        <td class="row-head">Final Destination</td><td class="field">{{isf.finalDestination}}</td>
+        <td class="row-head">Date of Arrival</td><td class="field">{{isf.dateOfArrival}}</td>
+      </tr>
+      <tr><td class="field" colspan="5" style="text-align:left;">{{isf.importerConsignee}}</td></tr>
+    </table>
+
+    <div class="note-small" style="margin:8px 0 4px;">
+      ** Please attach a copy of the commercial invoice with detailed description &amp; itemized breakdown.
+      Box 9 only needs to be completed if the commercial invoice is not available.
+    </div>
+    <table class="form-table">
+      <tr>
+        <th>9. PO #</th><th>Package #</th><th>Part #</th>
+        <th>HTS #<div class="note-small">(6 digits)</div></th><th>Country of Origin</th>
+        <th>Description &amp; Manufacturer (if different from Box 1)</th>
+      </tr>
+      {{#each isf.items}}
+      <tr>
+        <td class="field">{{this.poNo}}</td>
+        <td class="field">{{this.packageNo}}</td>
+        <td class="field">{{this.partNo}}</td>
+        <td class="field">{{this.htsNo}}</td>
+        <td class="field">{{this.countryOfOrigin}}</td>
+        <td class="field">{{this.description}}</td>
+      </tr>
+      {{/each}}
+    </table>
+
+    <table class="form-table" style="margin-top:14px; width:60%;">
+      <tr><th colspan="2">Document Preparation Information</th></tr>
+      <tr><td class="row-head">Prepared by</td><td class="field">{{isf.prepared.by}}</td></tr>
+      <tr><td class="row-head">Date</td><td class="field">{{isf.prepared.date}}</td></tr>
+      <tr><td class="row-head">Email</td><td class="field">{{isf.prepared.email}}</td></tr>
+      <tr><td class="row-head">Phone</td><td class="field">{{isf.prepared.phone}}</td></tr>
+    </table>
+  </div>
+
+  {{> footer}}
+</div>

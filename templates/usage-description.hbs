@@ -1,0 +1,59 @@
+{{!-- 서식: 용도설명서 / 세관 제출용 품목 용도 설명 --}}
+<div class="page">
+  {{> letterhead}}
+  <div class="doc-title" style="letter-spacing:8px;">용 도 설 명 서</div>
+
+  <div class="doc-body">
+    <table class="form-table">
+      <tr>
+        <td class="row-head" rowspan="2" style="width:110px;">품명</td>
+        <td class="row-head" style="width:70px;">국문</td><td class="field">{{usage.productNameKr}}</td>
+        <td class="row-head" rowspan="2" style="width:70px;">규격</td>
+        <td class="field" rowspan="2">{{usage.spec}}</td>
+      </tr>
+      <tr>
+        <td class="row-head">영문</td><td class="field">{{usage.productNameEn}}</td>
+      </tr>
+      <tr>
+        <td class="row-head">제조국 / 제조자</td>
+        <td class="field" colspan="4">{{usage.manufacturer}}</td>
+      </tr>
+      <tr>
+        <td class="row-head">수입자</td>
+        <td class="field" colspan="4">{{usage.importer.company}}{{#if usage.importer.bizNo}} &nbsp;(사업자번호: {{usage.importer.bizNo}}){{/if}}</td>
+      </tr>
+      <tr>
+        <td class="row-head">담당자 / 부서</td>
+        <td class="field" colspan="2">{{usage.contact.name}}{{#if usage.contact.dept}} / {{usage.contact.dept}}{{/if}}</td>
+        <td class="row-head" style="width:70px;">전화번호</td>
+        <td class="field">{{usage.contact.phone}}</td>
+      </tr>
+      <tr>
+        <td class="row-head">B/L No</td>
+        <td class="field" colspan="4">{{usage.blNo}}</td>
+      </tr>
+      <tr>
+        <td class="row-head" style="height:180px; vertical-align:top;">기능 및 용도</td>
+        <td class="field" colspan="4" style="vertical-align:top; white-space:pre-line;">{{usage.functionUsage}}
+{{#if usage.photoDataUri}}
+          <div style="text-align:center; margin-top:10px;"><img src="{{usage.photoDataUri}}" style="max-height:140px; max-width:90%;"></div>
+{{/if}}
+        </td>
+      </tr>
+    </table>
+
+    <p style="margin:16px 4px; line-height:1.8;">
+      상기 내용은 사실과 다름이 없음을 확인합니다.
+    </p>
+
+    <div class="sign-area">
+      <div class="date">{{usage.date}}</div>
+      <div class="signer seal-box">
+        {{#if usage.signer}}{{usage.signer}}{{else}}{{company.nameKr}}{{/if}}
+        {{#if company.sealDataUri}}<img class="seal" src="{{company.sealDataUri}}" alt="seal">{{/if}}
+      </div>
+    </div>
+  </div>
+
+  {{> footer}}
+</div>

@@ -1,0 +1,79 @@
+# 서식별 필드 매핑표
+
+각 서식의 데이터 필드 전체 목록입니다. WMS에서 이 구조로 JSON을 구성하세요.
+정식 규격은 `schemas/<코드>.schema.json`이며, 실제 값 예시는 `samples/<코드>.json`입니다.
+
+공통 메타(모든 서식): `meta.documentNo`(문서번호, 선택), `meta.issueDate`(발급일, 생략 시 오늘).
+발급주체 정보는 `config/company.json`에서 자동 주입됩니다.
+
+---
+
+## 1. `isf-worksheet` — ISF (10+2) Worksheet
+
+| 필드 | 설명 |
+|------|------|
+| `isf.manufacturer` | 제조자 명/주소 (Box 1) |
+| `isf.seller` | 판매자 명/주소 (Box 2) |
+| `isf.buyer` | 구매자 명/주소 (Box 3) |
+| `isf.shipTo` | 인도처 명/주소 (Box 4) |
+| `isf.stuffingLocation` | 컨테이너 적입지 (Box 5) |
+| `isf.consolidator` | 혼재업자 (Box 6) |
+| `isf.importerConsignee` | 수입자/수하인 명/주소 (Box 7) |
+| `isf.masterBL` / `isf.scacMaster` | Master B/L 번호 / SCAC |
+| `isf.houseBL` / `isf.scacAmsHbl` | House B/L 번호 / SCAC & AMS HBL |
+| `isf.invoiceNo` / `isf.incoterms` | 인보이스 번호 / 인코텀즈 |
+| `isf.vesselVoyage` / `isf.containerNo` | 선명·항차 / 컨테이너 |
+| `isf.portOfLoading` / `isf.dateOfDeparture` | 선적항 / 출항일 |
+| `isf.finalDestination` / `isf.dateOfArrival` | 최종도착지 / 도착일 |
+| `isf.items[]` | 품목: `poNo`, `packageNo`, `partNo`, `htsNo`, `countryOfOrigin`, `description` |
+| `isf.prepared` | 작성정보: `by`, `date`, `email`, `phone` |
+
+## 2. `reason-statement` — 사유서
+
+| 필드 | 설명 |
+|------|------|
+| `statement.recipient` | 수신 (예: 부산세관) |
+| `statement.sender` / `statement.senderEn` | 발신(한/영), 미지정 시 회사명 |
+| `statement.title` | 제목 |
+| `statement.declarationNo` / `statement.declarationDate` | 신고번호 / 신고일 |
+| `statement.body` | 내용 본문 |
+| `statement.attachments` | 첨부파일 설명 |
+| `statement.date` | 작성일 |
+
+## 3. `notice` — 안내문(공문)
+
+| 필드 | 설명 |
+|------|------|
+| `notice.recipient` | 수신 (예: 화주제위) |
+| `notice.sender` / `notice.senderKr` | 발신, 미지정 시 회사명 |
+| `notice.title` | 제목 |
+| `notice.greeting` | 인사말 (선택) |
+| `notice.body` | 본문 |
+| `notice.beforeListNote` | `<아래>` 앞 추가 문단 (선택) |
+| `notice.items[]` | `<아래>` 항목: `label`, `value` (적용대상/항목/금액/시기 등) |
+| `notice.closing` | 맺음말 |
+| `notice.date` | 발신일 |
+
+## 4. `power-of-attorney` — 위임장
+
+| 필드 | 설명 |
+|------|------|
+| `poa.principal` | 위임인: `companyNameKr`, `ceoName`, `bizRegNo`, `residentRegNo`, `phone`, `hp` |
+| `poa.delegation` | 위임사항 체크(불리언): `newCustomsCode`, `changeCustomsCode`, `successionCustomsCode`, `newOverseasCode`, `changeOverseasCode` |
+| `poa.infoAccessConsent` | 행정정보 공동이용 열람 동의 (불리언) |
+| `poa.customsBroker` | 관세사: `company`, `name`, `phone` |
+| `poa.date` | 위임일 |
+
+## 5. `usage-description` — 용도설명서
+
+| 필드 | 설명 |
+|------|------|
+| `usage.productNameKr` / `usage.productNameEn` | 품명(국문/영문) |
+| `usage.spec` | 규격 |
+| `usage.manufacturer` | 제조국/제조자 |
+| `usage.importer` | 수입자: `company`, `bizNo` |
+| `usage.contact` | 담당자: `name`, `dept`, `phone` |
+| `usage.blNo` | B/L No |
+| `usage.functionUsage` | 기능 및 용도 |
+| `usage.photoDataUri` | 품목 사진 data URI (선택) |
+| `usage.signer` / `usage.date` | 확인자 / 작성일 |

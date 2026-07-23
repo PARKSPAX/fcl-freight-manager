@@ -1,0 +1,17 @@
+{
+  "template": "usage-description",
+  "meta": { "documentNo": "", "issueDate": "2024-06-05" },
+  "usage": {
+    "productNameKr": "교통관제 시스템",
+    "productNameEn": "Traffic Control System",
+    "spec": "",
+    "manufacturer": "",
+    "importer": { "company": "", "bizNo": "" },
+    "contact": { "name": "", "dept": "", "phone": "" },
+    "blNo": "",
+    "functionUsage": "도로 교통 흐름을 실시간으로 감지·제어하는 관제 장비로서, 신호 제어기 및 검지기와 연동하여 교차로 신호를 최적화하는 용도로 사용됩니다.",
+    "photoDataUri": "",
+    "signer": "팍스솔루션㈜",
+    "date": "2024년 6월 5일"
+  }
+}

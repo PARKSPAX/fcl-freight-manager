@@ -1,0 +1,28 @@
+{
+  "template": "power-of-attorney",
+  "meta": { "documentNo": "", "issueDate": "2024-06-05" },
+  "poa": {
+    "principal": {
+      "companyNameKr": "나노소프트(주)",
+      "ceoName": "홍길동",
+      "bizRegNo": "123-45-67890",
+      "residentRegNo": "",
+      "phone": "02-1234-5678",
+      "hp": "010-1234-5678"
+    },
+    "delegation": {
+      "newCustomsCode": true,
+      "changeCustomsCode": false,
+      "successionCustomsCode": false,
+      "newOverseasCode": false,
+      "changeOverseasCode": false
+    },
+    "infoAccessConsent": true,
+    "customsBroker": {
+      "company": "R&C합동관세사무소",
+      "name": "김관세",
+      "phone": "051-123-4567"
+    },
+    "date": "2024 년 6 월 5 일"
+  }
+}

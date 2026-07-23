@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "reason-statement",
+  "title": "사유서",
+  "description": "세관 제출용 정정·소명 공문.",
+  "type": "object",
+  "required": ["statement"],
+  "properties": {
+    "statement": {
+      "type": "object",
+      "required": ["recipient", "title", "body", "date"],
+      "properties": {
+        "recipient": { "type": "string", "description": "수신 (예: 부산세관)" },
+        "sender": { "type": "string", "description": "발신. 미지정 시 회사명 사용" },
+        "senderEn": { "type": "string", "description": "서명란 영문 발신자. 미지정 시 회사 영문명" },
+        "title": { "type": "string", "description": "제목 (예: 수입필증 정정 요청의 건)" },
+        "declarationNo": { "type": "string", "description": "신고번호" },
+        "declarationDate": { "type": "string", "description": "신고일" },
+        "body": { "type": "string", "description": "내용 본문" },
+        "attachments": { "type": "string", "description": "첨부파일 설명" },
+        "date": { "type": "string", "description": "작성일 (예: 2022년 7월 15일)" }
+      }
+    }
+  }
+}

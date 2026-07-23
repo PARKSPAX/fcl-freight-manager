@@ -1,0 +1,22 @@
+{
+  "name": "pax-solution-document-templates",
+  "version": "0.1.0",
+  "description": "팍스솔루션 통합 서식문서함 - 표준 템플릿 기반 문서 발급 시스템 (WMS 연동 대비)",
+  "type": "module",
+  "bin": {
+    "pax-doc": "renderer/render.js"
+  },
+  "scripts": {
+    "render": "node renderer/render.js",
+    "render:all": "node renderer/render-samples.js",
+    "validate": "node renderer/validate.js"
+  },
+  "dependencies": {
+    "handlebars": "^4.7.8",
+    "ajv": "^8.17.1"
+  },
+  "optionalDependencies": {
+    "playwright": "^1.48.0"
+  },
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,32 @@
+{{!-- 서식: 사유서 / 세관 제출용 정정·소명 공문 --}}
+<div class="page">
+  {{> letterhead}}
+  <div class="doc-title">사 유 서</div>
+
+  <div class="doc-body">
+    <div class="meta-line"><span class="label">수 신 :</span> {{statement.recipient}}</div>
+    <div class="meta-line"><span class="label">발 신 :</span> {{#if statement.sender}}{{statement.sender}}{{else}}{{company.nameKr}}{{/if}}</div>
+    <div class="meta-line"><span class="label">제 목 :</span> {{statement.title}}</div>
+    {{#if statement.declarationNo}}<div class="meta-line"><span class="label">신고번호 :</span> {{statement.declarationNo}}</div>{{/if}}
+    {{#if statement.declarationDate}}<div class="meta-line"><span class="label">신고일 :</span> {{statement.declarationDate}}</div>{{/if}}
+
+    <hr class="doc-rule">
+    <div class="center-tag" style="letter-spacing:6px;">- 내 용 -</div>
+
+    <div style="margin:10px 4px; line-height:1.9; text-align:justify;">{{statement.body}}</div>
+
+    {{#if statement.attachments}}
+    <div class="meta-line" style="margin-top:18px;"><span class="label">첨부파일 :</span> {{statement.attachments}}</div>
+    {{/if}}
+
+    <div class="sign-area">
+      <div class="date">{{statement.date}}</div>
+      <div class="signer seal-box">
+        {{#if statement.senderEn}}{{statement.senderEn}}{{else}}{{company.nameEn}}{{/if}}
+        {{#if company.sealDataUri}}<img class="seal" src="{{company.sealDataUri}}" alt="seal">{{/if}}
+      </div>
+    </div>
+  </div>
+
+  {{> footer}}
+</div>

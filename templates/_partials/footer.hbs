@@ -1,0 +1,7 @@
+{{!-- 공통 푸터: 발급주체·발급일·문서번호 통일 표기 --}}
+<footer class="doc-footer">
+  <span>{{company.nameEn}}{{#if company.website}} · {{company.website}}{{/if}}</span>
+  <span>
+    {{#if meta.documentNo}}문서번호 {{meta.documentNo}} · {{/if}}발급일 {{meta.issueDate}}
+  </span>
+</footer>

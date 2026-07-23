@@ -1,0 +1,29 @@
+{
+  "template": "isf-worksheet",
+  "meta": { "documentNo": "PAXLS2406010", "issueDate": "2024-06-05" },
+  "isf": {
+    "manufacturer": "SUNGJIN GENERAL ELECTRIC CO., LTD\n344-21 MAEBAWIRO, JANGAN-MYEON\nHWASEONG-SI, GYEONGGI-DO, REPUBLIC OF KOREA\nTEL: +82-31-355-9977  FAX: +82-31-356-1452",
+    "seller": "SUNGJIN GENERAL ELECTRIC CO., LTD\n344-21 MAEBAWIRO, JANGAN-MYEON\nHWASEONG-SI, GYEONGGI-DO, REPUBLIC OF KOREA\nTEL: +82-31-355-9977  FAX: +82-31-356-1452",
+    "buyer": "PACIFICORP ACCOUNTS PAYABLE DEPARTMENT\nPO BOX 3040\nPORTLAND, OR 97208-3040\nEIN : 93-0246090",
+    "shipTo": "PACIFICORP\nSALT LAKE METRO HUB\n1569 W NORTH TEMPLE\nSALT LAKE CITY UT 84116",
+    "stuffingLocation": "SUNGJIN GENERAL ELECTRIC CO., LTD\n344-21 MAEBAWIRO, JANGAN-MYEON\nHWASEONG-SI, GYEONGGI-DO, REPUBLIC OF KOREA",
+    "consolidator": "SUNGJIN GENERAL ELECTRIC CO., LTD\n344-21 MAEBAWIRO, JANGAN-MYEON\nHWASEONG-SI, GYEONGGI-DO, REPUBLIC OF KOREA",
+    "importerConsignee": "PACIFICORP ACCOUNTS PAYABLE DEPARTMENT\nPO BOX 3040, PORTLAND, OR 97208-3040",
+    "masterBL": "SEL4K1582200",
+    "scacMaster": "SMLM",
+    "houseBL": "PAXLS2406010",
+    "scacAmsHbl": "SMLM & SEL4K1582A01",
+    "invoiceNo": "SJ-240530-01",
+    "incoterms": "DDP",
+    "vesselVoyage": "SM KWANGYANG / 2404E",
+    "containerNo": "40HC X 5",
+    "portOfLoading": "BUSAN, KOREA",
+    "dateOfDeparture": "2024-06-05",
+    "finalDestination": "LONG BEACH, CA",
+    "dateOfArrival": "2024-06-17",
+    "items": [
+      { "poNo": "", "packageNo": "178 UNITS", "partNo": "", "htsNo": "8504.21", "countryOfOrigin": "KOREA", "description": "TRANSFORMER" }
+    ],
+    "prepared": { "by": "", "date": "", "email": "", "phone": "" }
+  }
+}

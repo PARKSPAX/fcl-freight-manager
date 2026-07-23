@@ -1,0 +1,38 @@
+{{!-- 서식: 안내문(공문) / 화주 대상 요율 인상 등 안내 --}}
+<div class="page">
+  {{> letterhead}}
+  <div class="doc-title" style="font-size:18pt; letter-spacing:4px;">안 내 문</div>
+
+  <div class="doc-body">
+    <div class="meta-line"><span class="label">수 신 :</span> {{notice.recipient}}</div>
+    <div class="meta-line"><span class="label">발 신 :</span> {{#if notice.sender}}{{notice.sender}}{{else}}{{company.nameKr}}{{/if}}</div>
+    <div class="meta-line"><span class="label">제 목 :</span> {{notice.title}}</div>
+
+    <hr class="doc-rule">
+
+    {{#if notice.greeting}}<p style="line-height:1.9;">{{notice.greeting}}</p>{{/if}}
+    <p style="line-height:1.9; text-align:justify;">{{notice.body}}</p>
+    {{#if notice.beforeListNote}}<p style="line-height:1.9;">{{notice.beforeListNote}}</p>{{/if}}
+
+    {{#if notice.items}}
+    <div class="center-tag">&lt; 아 래 &gt;</div>
+    <div class="kv-block">
+      {{#each notice.items}}
+      <div class="kv"><span class="k">{{this.label}}</span><span>: {{this.value}}</span></div>
+      {{/each}}
+    </div>
+    {{/if}}
+
+    {{#if notice.closing}}<p style="margin-top:18px; line-height:1.9;">{{notice.closing}}</p>{{/if}}
+
+    <div class="sign-area">
+      <div class="date">{{notice.date}}</div>
+      <div class="signer seal-box">
+        {{#if notice.senderKr}}{{notice.senderKr}}{{else}}{{company.nameKr}}{{/if}}
+        {{#if company.sealDataUri}}<img class="seal" src="{{company.sealDataUri}}" alt="seal">{{/if}}
+      </div>
+    </div>
+  </div>
+
+  {{> footer}}
+</div>

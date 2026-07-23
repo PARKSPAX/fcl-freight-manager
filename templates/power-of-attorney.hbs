@@ -1,0 +1,75 @@
+{{!-- 서식: 위임장 / 통관고유부호·해외거래처부호 등록 위임 (관세청 별지 제7호서식) --}}
+<div class="page">
+  {{> letterhead}}
+  <div class="note-small" style="text-align:right;">■ 통관고유부호 및 해외거래처부호 등록·관리에 관한 고시 [별지 제7호서식]</div>
+  <div class="doc-title" style="letter-spacing:12px;">위 임 장</div>
+  <div class="note-small" style="margin-bottom:8px;">※ 위임하고자 하는 사항 및 개인정보 열람동의 여부를 체크하여 주시기 바랍니다.</div>
+
+  <div class="doc-body">
+    <table class="form-table">
+      <tr>
+        <td class="row-head" rowspan="3">위임하는 사람<br>(대표자)</td>
+        <td class="row-head" style="width:120px;">상호(한글)</td><td class="field">{{poa.principal.companyNameKr}}</td>
+        <td class="row-head" style="width:120px;">사업자등록번호</td><td class="field">{{poa.principal.bizRegNo}}</td>
+      </tr>
+      <tr>
+        <td class="row-head">대표자명</td><td class="field">{{poa.principal.ceoName}}</td>
+        <td class="row-head">주민등록번호</td><td class="field">{{poa.principal.residentRegNo}}</td>
+      </tr>
+      <tr>
+        <td class="row-head">전화번호</td><td class="field">{{poa.principal.phone}}</td>
+        <td class="row-head">H.P.</td><td class="field">{{poa.principal.hp}}</td>
+      </tr>
+    </table>
+
+    <table class="form-table" style="margin-top:-1px;">
+      <tr>
+        <td class="row-head" style="width:130px;">위 임 사 항</td>
+        <td style="text-align:left;">
+          <div><span class="chk">[{{#if poa.delegation.newCustomsCode}}V{{else}}&nbsp;{{/if}}]</span> 통관고유부호의 신규신청</div>
+          <div><span class="chk">[{{#if poa.delegation.changeCustomsCode}}V{{else}}&nbsp;{{/if}}]</span> 통관고유부호의 변경신청</div>
+          <div><span class="chk">[{{#if poa.delegation.successionCustomsCode}}V{{else}}&nbsp;{{/if}}]</span> 통관고유부호의 지위승계신청</div>
+          <div><span class="chk">[{{#if poa.delegation.newOverseasCode}}V{{else}}&nbsp;{{/if}}]</span> 해외거래처부호의 신규신청</div>
+          <div><span class="chk">[{{#if poa.delegation.changeOverseasCode}}V{{else}}&nbsp;{{/if}}]</span> 해외거래처부호의 변경신청</div>
+        </td>
+      </tr>
+      <tr>
+        <td class="field" colspan="2" style="text-align:left; font-size:8.5pt; line-height:1.6;">
+          ※ 통관고유부호 신규·변경 신청만 해당<br>
+          <span class="chk">[{{#if poa.infoAccessConsent}}V{{else}}&nbsp;{{/if}}]</span>
+          위 신청자 본인은 이 건 신청내역의 정확한 검증을 위하여 관세청 담당공무원이
+          「전자정부법」 제36조에 따른 행정정보 공동이용 등을 통하여 본인의 주민등록등본,
+          사업자등록증, 법인등기부등본을 열람하는 데 동의합니다.
+        </td>
+      </tr>
+    </table>
+
+    <p style="margin:14px 4px; line-height:1.8;">
+      위 대표자는 아래의 위임받은 사람에게 위임사항에 관한 일체의 권리와 의무를 위임합니다.
+    </p>
+
+    <div class="sign-area" style="margin-top:8px;">
+      <div class="date">{{poa.date}}</div>
+      <div class="signer seal-box" style="margin-top:6px;">
+        대표자 &nbsp; {{poa.principal.ceoName}} &nbsp; (인)
+        {{#if company.sealDataUri}}<img class="seal" src="{{company.sealDataUri}}" alt="seal">{{/if}}
+      </div>
+      <div class="addressee">세 관 장 &nbsp; 귀 하</div>
+    </div>
+
+    <div class="note-small" style="margin-top:8px;">
+      ※ 개인사업자는 대표자 명의의 인장을, 법인사업자는 법인인감을 날인하여 주시기 바랍니다.
+    </div>
+
+    <table class="form-table" style="margin-top:14px;">
+      <tr>
+        <td class="row-head" rowspan="3" style="width:130px;">위임받은 사람<br>(관세사)</td>
+        <td class="row-head" style="width:120px;">관세사 상호</td><td class="field">{{poa.customsBroker.company}}</td>
+      </tr>
+      <tr><td class="row-head">관세사 성명</td><td class="field">{{poa.customsBroker.name}}</td></tr>
+      <tr><td class="row-head">전화번호</td><td class="field">{{poa.customsBroker.phone}}</td></tr>
+    </table>
+  </div>
+
+  {{> footer}}
+</div>

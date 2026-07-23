@@ -1,0 +1,16 @@
+{{!-- 공통 레터헤드: config/company.json 값을 사용해 전 서식 상단을 통일 --}}
+<header class="doc-letterhead">
+  <div class="brand">
+    {{#if company.logoDataUri}}<img src="{{company.logoDataUri}}" alt="logo">{{/if}}
+    <div class="names">
+      <div class="name-kr">{{company.nameKr}}</div>
+      <div class="name-en">{{company.nameEn}}</div>
+    </div>
+  </div>
+  <div class="contact">
+    {{#if company.addressKr}}<div>{{company.addressKr}}</div>{{/if}}
+    {{#if company.tel}}<div>TEL {{company.tel}}{{#if company.fax}} · FAX {{company.fax}}{{/if}}</div>{{/if}}
+    {{#if company.email}}<div>{{company.email}}{{#if company.website}} · {{company.website}}{{/if}}</div>{{/if}}
+    {{#if company.bizRegNo}}<div>사업자등록번호 {{company.bizRegNo}}</div>{{/if}}
+  </div>
+</header>

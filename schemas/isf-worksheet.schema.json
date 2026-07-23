@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "isf-worksheet",
+  "title": "ISF (Importer Security Filing 10+2) Worksheet",
+  "description": "미국향 수출 보안신고 워크시트. WMS의 선적/BL 데이터에서 매핑합니다.",
+  "type": "object",
+  "required": ["isf"],
+  "properties": {
+    "isf": {
+      "type": "object",
+      "required": ["manufacturer", "seller", "buyer", "shipTo", "houseBL"],
+      "properties": {
+        "manufacturer": { "type": "string", "description": "제조자 명/주소 (Box 1)" },
+        "seller": { "type": "string", "description": "판매자 명/주소, 인보이스상 이름 (Box 2)" },
+        "buyer": { "type": "string", "description": "구매자 명/주소 (Box 3)" },
+        "shipTo": { "type": "string", "description": "인도처 명/주소 (Box 4)" },
+        "stuffingLocation": { "type": "string", "description": "컨테이너 적입지 (Box 5)" },
+        "consolidator": { "type": "string", "description": "혼재업자 (Box 6)" },
+        "importerConsignee": { "type": "string", "description": "수입자/수하인 명/주소 (Box 7)" },
+        "masterBL": { "type": "string", "description": "Master B/L 번호 (Box 8)" },
+        "scacMaster": { "type": "string", "description": "Master B/L SCAC 코드" },
+        "houseBL": { "type": "string", "description": "House B/L 번호 (예: PAXLS2406010)" },
+        "scacAmsHbl": { "type": "string", "description": "SCAC & AMS HBL 번호" },
+        "invoiceNo": { "type": "string", "description": "Shipper/Seller 인보이스 번호" },
+        "incoterms": { "type": "string", "description": "인코텀즈 (예: DDP)" },
+        "vesselVoyage": { "type": "string", "description": "선명/항차" },
+        "containerNo": { "type": "string", "description": "컨테이너 번호/수량" },
+        "portOfLoading": { "type": "string", "description": "선적항 (예: BUSAN, KOREA)" },
+        "dateOfDeparture": { "type": "string", "description": "출항일 (YYYY-MM-DD)" },
+        "finalDestination": { "type": "string", "description": "최종 도착지 (예: LONG BEACH, CA)" },
+        "dateOfArrival": { "type": "string", "description": "도착일 (YYYY-MM-DD)" },
+        "items": {
+          "type": "array",
+          "description": "품목 명세 (Box 9)",
+          "items": {
+            "type": "object",
+            "properties": {
+              "poNo": { "type": "string", "description": "PO 번호" },
+              "packageNo": { "type": "string", "description": "포장 수량 (예: 178 UNITS)" },
+              "partNo": { "type": "string", "description": "Part 번호" },
+              "htsNo": { "type": "string", "description": "HTS 6자리 (예: 8504.21)" },
+              "countryOfOrigin": { "type": "string", "description": "원산지" },
+              "description": { "type": "string", "description": "품명/제조자 (예: TRANSFORMER)" }
+            }
+          }
+        },
+        "prepared": {
+          "type": "object",
+          "properties": {
+            "by": { "type": "string" },
+            "date": { "type": "string" },
+            "email": { "type": "string" },
+            "phone": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}
